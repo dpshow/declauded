@@ -76,27 +76,81 @@ ALT = 216                                  # 27 x 8: vira 128 em 640
 # com as duas vizinhas e carrega a vinheta das laterais.
 de = np.asarray(arte.crop((0, 1214, 1080, 1215))).astype(float)[0]
 ate = np.asarray(arte.crop((0, 1386, 1080, 1387))).astype(float)[0]
+# a granulacao dessas duas linhas, esticada, virava risco vertical: suaviza
+import cv2
+de = cv2.GaussianBlur(de[None].astype(np.float32), (0, 0), sigmaX=8, sigmaY=0.1)[0]
+ate = cv2.GaussianBlur(ate[None].astype(np.float32), (0, 0), sigmaX=8, sigmaY=0.1)[0]
 t = np.linspace(0, 1, ALT)[:, None, None]
 faixa = Image.fromarray((de[None] * (1 - t) + ate[None] * t).round().astype(np.uint8))
 
-d = ImageDraw.Draw(faixa)
-f = ImageFont.truetype(FONTE, 58)
+# O botao e um MINI PLAYER, o mesmo da pagina da musica (Felipe, 18/12):
+# caixa vermelha de canto 6 com sombra deslocada, o quadrado acido de play
+# (canto 9, triangulo vermelho) e a onda da musica, em papel translucido,
+# por tras do texto. Desenhado em 4x e reduzido, para o canto sair liso.
+import json
+ONDA = json.load(open(os.path.join(os.path.dirname(ROOT), "_src", "letra.json")))["onda"]
+RED_DARK = (190, 0, 30)
+S = 4
+CW, CH = 600, 132                     # a caixa, em unidades da arte de 1080
+PL = 88                               # o quadrado de play
+PAD = 22
+cx0 = (1080 - CW) // 2 - 4
+cy0 = (ALT - CH) // 2 - 4
+
+camada = Image.new("RGBA", (1080 * S, ALT * S), (0, 0, 0, 0))
+R = lambda *v: [round(x * S) for x in v]
+
+
+def pinta(desenho):
+    """Cada elemento numa camada propria e composto por cima: o ImageDraw
+    SUBSTITUI o pixel, e o translucido (sombra, onda) furava o vermelho."""
+    c = Image.new("RGBA", camada.size, (0, 0, 0, 0))
+    desenho(ImageDraw.Draw(c))
+    camada.alpha_composite(c)
+
+
+pinta(lambda d: d.rounded_rectangle(R(cx0 + 10, cy0 + 10, cx0 + CW + 10, cy0 + CH + 10),
+                                    radius=6 * S, fill=(0, 0, 0, 72)))
+pinta(lambda d: d.rounded_rectangle(R(cx0, cy0, cx0 + CW, cy0 + CH), radius=6 * S,
+                                    fill=RED + (255,), outline=RED_DARK + (255,), width=max(1, S // 2)))
+px0, py0 = cx0 + PAD, cy0 + (CH - PL) / 2
+pinta(lambda d: d.rounded_rectangle(R(px0 + 7, py0 + 7, px0 + PL + 7, py0 + PL + 7),
+                                    radius=9 * S, fill=(0, 0, 0, 56)))
+pinta(lambda d: d.rounded_rectangle(R(px0, py0, px0 + PL, py0 + PL), radius=9 * S,
+                                    fill=ACID + (255,), outline=RED_DARK + (255,), width=max(1, S // 2)))
+# o triangulo do svg da pagina: M8 5 l11 7 -11 7, num quadro de 24
+k = PL * 0.46 / 24
+ox, oy = px0 + PL / 2 - 13.5 * k, py0 + PL / 2 - 12 * k
+pinta(lambda d: d.polygon([tuple(R(ox + 8 * k, oy + 5 * k)), tuple(R(ox + 19 * k, oy + 12 * k)),
+                           tuple(R(ox + 8 * k, oy + 19 * k))], fill=RED + (255,)))
+# a onda, ocupando o resto da caixa, papel a 32% como na pagina
+wx0, wx1 = px0 + PL + 24, cx0 + CW - PAD
+wy, wh = cy0 + CH / 2, CH - 30
+n = len(ONDA)
+passo = (wx1 - wx0) / n
+
+
+def onda(d):
+    for i, h in enumerate(ONDA):
+        bh = max(3, wh * h / 100)
+        x = wx0 + i * passo
+        d.rounded_rectangle(R(x, wy - bh / 2, x + passo * 0.6, wy + bh / 2), radius=S,
+                            fill=PAPEL + (82,))
+pinta(onda)
+# o texto por cima da onda
+f = ImageFont.truetype(FONTE, 36 * S)
 txt = "LISTEN TO OUR HOLIDAY SONG"
-tb = d.textbbox((0, 0), txt, font=f)
+_d = ImageDraw.Draw(camada)
+tb = _d.textbbox((0, 0), txt, font=f)
 tw, th = tb[2] - tb[0], tb[3] - tb[1]
-TRI = 30                                   # largura do triangulo de play
-GAP = 22
-PADX, BH = 48, 108
-bw = PADX + TRI + GAP + tw + PADX
-x0 = (1080 - bw) // 2
-y0 = (ALT - BH) // 2 - 4
-SH = 10
-d.rectangle((x0 + SH, y0 + SH, x0 + bw + SH, y0 + BH + SH), fill=SOMBRA)
-d.rectangle((x0, y0, x0 + bw, y0 + BH), fill=RED)
-cy = y0 + BH / 2
-tx = x0 + PADX
-d.polygon([(tx, cy - 18), (tx, cy + 18), (tx + TRI, cy)], fill=ACID)
-d.text((tx + TRI + GAP - tb[0], cy - th / 2 - tb[1]), txt, font=f, fill=PAPEL)
+tx = R((wx0 + wx1) / 2)[0] - tw / 2 - tb[0]
+ty = R(wy)[0] - th / 2 - tb[1]
+pinta(lambda d: d.text((tx, ty), txt, font=f, fill=PAPEL + (255,)))
+
+camada = camada.resize((1080, ALT), Image.LANCZOS)
+faixa = faixa.convert("RGBA")
+faixa.alpha_composite(camada)
+faixa = faixa.convert("RGB")
 salva(faixa, "04-ouvir.png")
 
 # O fio que separa a arte do rodape: imagem, nao borda, para o Gmail nao
