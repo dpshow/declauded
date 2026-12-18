@@ -44,14 +44,15 @@ ENDERECO = ('Dog &amp; Pony Show, Inc. &middot; PO Box 8261'
             '<br class="sj-br" />San Jose, CA 95155 &middot; USA')
 TEXTO = "#a07c80"        # rodape: rosa-papel apagado, L = 56%
 
-# As mesmas redes e enderecos do e-mail de Thanksgiving (dp-thanksgiving/
+# As mesmas redes do e-mail de Thanksgiving, mas o e-mail e hello@ (Felipe,
+# 18/12; o Thanksgiving usava sales@) (dp-thanksgiving/
 # build1-fatias.py). Os icones saem de redes.py.
 REDES = [
     ("linkedin", "https://www.linkedin.com/company/dog-pony-show/", "LinkedIn"),
     ("instagram", "https://www.instagram.com/heyitsdpshow/", "Instagram"),
     ("x", "https://x.com/dpshowsj", "X"),
     ("facebook", "https://www.facebook.com/dpshowsj1", "Facebook"),
-    ("mail", "mailto:sales@dpshow.com", "Email"),
+    ("mail", "mailto:hello@dpshow.com", "Email"),
     ("site", SITE, "Website"),
 ]
 
