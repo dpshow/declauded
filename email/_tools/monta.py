@@ -33,6 +33,15 @@ PREVIA = "We DeClauded Christmas. Press play, sing along, and happy holidays fro
 
 FUNDO = "#3e020a"        # = borda.FUNDO        # borda da arte: o que fica em volta da coluna
 MIOLO = "#4a0410"        # o meio da arte: o que fica atras das fatias
+# O endereco escrito aqui, e nao pela tag *|LIST:ADDRESSLINE|* do Mailchimp:
+# a tag sai numa linha so e nao da para quebrar o que ela preenche. O Felipe
+# quis "San Jose" na linha de baixo no celular (18/12). Sem CSS (cliente que
+# tira o <style>) fica em duas linhas; com CSS, de 481 px para cima, volta a
+# ser uma linha so, com o ponto no meio. Se mudar o endereco da lista no
+# Mailchimp, mude aqui.
+ENDERECO = ('Dog &amp; Pony Show, Inc. &middot; PO Box 8261'
+            '<span class="sj-sep" style="display:none;"> &middot; </span>'
+            '<br class="sj-br" />San Jose, CA 95155 &middot; USA')
 TEXTO = "#a07c80"        # rodape: rosa-papel apagado, L = 56%
 
 # As mesmas redes e enderecos do e-mail de Thanksgiving (dp-thanksgiving/
@@ -118,7 +127,7 @@ def main():
       <mj-column>
         <mj-raw>{redes()}</mj-raw>
         <mj-image src="{{{{BASE}}}}/fio.png" width="560px" height="1px" alt="" padding="28px 0 22px 0" />
-        <mj-text {P} padding="0 0 10px 0">Our mailing address is:<br />*|LIST:ADDRESSLINE|*</mj-text>
+        <mj-text {P} padding="0 0 10px 0">Our mailing address is:<br />{ENDERECO}</mj-text>
         <mj-text {P} padding="0 0 10px 0">Want to change how you receive these emails?<br /><a href="*|UPDATE_PROFILE|*" {A}>Update your preferences</a> &nbsp;·&nbsp; <a href="*|UNSUB|*" {A}>Unsubscribe from this list</a></mj-text>
         <mj-text {P} padding="0"><a href="{VCARD}" {A}>Add us to your address book</a> &nbsp;·&nbsp; <a href="*|ARCHIVE|*" {A}>View in browser</a></mj-text>
       </mj-column>
@@ -143,6 +152,10 @@ def main():
       body {{ background-color:{FUNDO}; }}
       img {{ -ms-interpolation-mode:bicubic; }}
       .rodape a {{ color:{TEXTO}; }}
+      @media only screen and (min-width:481px) {{
+        .sj-sep {{ display:inline !important; }}
+        .sj-br {{ display:none !important; }}
+      }}
     </mj-style>
   </mj-head>
   <mj-body background-color="{FUNDO}" width="{LARG}px">
@@ -182,10 +195,6 @@ def main():
         v = hashlib.md5(open(os.path.join(IMG, n), "rb").read()).hexdigest()[:8]
         return "img/%s?v=%s" % (n, v)
     prev = re.sub(r"\{\{BASE\}\}/([A-Za-z0-9_.-]+)", carimbo, t)
-    # no preview, o endereco como o Mailchimp o preenche (visto no envio de
-    # Thanksgiving), para julgar o acabamento; o HTML do Mailchimp segue com a tag
-    prev = prev.replace("*|LIST:ADDRESSLINE|*",
-                        "Dog &amp; Pony Show, Inc. &middot; PO Box 8261 &middot; San Jose, CA 95155 &middot; USA")
     assert "{{BASE}}" not in prev
     open(os.path.join(ROOT, "index.html"), "w").write(prev)
     usadas = sorted(set(re.findall(r"\{\{BASE\}\}/([A-Za-z0-9_.-]+)", t)))
@@ -210,7 +219,7 @@ def main():
         mc, n = re.subn(r'(<div style="display:none;font-size:1px;color:%s;[^"]*">)[^<]*(</div>)' % FUNDO,
                         lambda m: m.group(1) + pre + m.group(2), mc, count=1)
         assert n == 1
-        assert "*|UNSUB|*" in mc and "*|LIST:ADDRESSLINE|*" in mc
+        assert "*|UNSUB|*" in mc and "PO Box 8261" in mc
         open(os.path.join(ROOT, "mailchimp", "mailchimp.html"), "w").write(mc)
         print("mailchimp.html %.1f KB (corte do Gmail: 102 KB)" % (len(mc) / 1024))
 
