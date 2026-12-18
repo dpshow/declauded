@@ -27,6 +27,6 @@ If the song or the lyric changes:
 ## Files
 
 - `what-the-claude.m4a`: the song, AAC 160k
-- `post-christmas.mp4`, `post-christmas.webp`: the holiday film beside the player (Post Christmas.mp4, 810×1080, no sound) and its first frame
+- `troupe.mp4`, `troupe.webp`: the troupe behind the player (Post Christmas - Clean.mp4, cropped to 1080×900 from y=200, no sound) and its first frame
 - `share.jpg`: the 1200×630 link preview
 - `fonts/`: Big Shoulders and Onest, SIL Open Font License 1.1

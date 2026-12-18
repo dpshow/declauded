@@ -103,29 +103,44 @@ h1,p,ul,ol{margin:0;padding:0}
 .nav img{width:200px;height:20px}
 
 /* ---------- the stage -----------------------------------------------------
-   The holiday film, whole and framed like a card: no mask, no fade. On a wide
-   screen it stands on the left and the player and the lyric share the column
-   on the right, both exactly as tall as the film. On a phone they stack. */
-.gg{padding:8px 0 40px}
+   The troupe stands behind the player card, like a band behind a counter:
+   the card covers their feet. It is a video (Post Christmas - Clean.mp4,
+   cropped to the band of characters), looping, without sound.
+   The characters are never faded. Only the empty margin of the frame, where
+   there are just lights and confetti, melts into the page: the film's
+   background has a vignette (#3e010a to #51080f along the crop's edges), and
+   a hard edge would draw a box around the troupe. The characters start 68px
+   in from the frame's sides; the fade is the outer 6% (65px). The top 15% holds only confetti. */
+.gg{padding:0 0 40px;--gg-tuck:210px}
 .gg__stage{
-  --h:clamp(520px, calc(100vh - 170px), 880px);
-  --h:clamp(520px, calc(100dvh - 170px), 880px);
-  display:grid;grid-template-columns:auto minmax(0, 640px);gap:56px;
-  justify-content:center;align-items:start;
+  position:relative;
+  display:grid;place-items:end center;
+  min-height:clamp(440px, calc(100vh - 150px), 880px);
+  min-height:clamp(440px, calc(100dvh - 150px), 880px);
 }
-.gg__film{
-  height:var(--h);aspect-ratio:3/4;
-  background:#3e010a;overflow:hidden;
-  border:.5px solid var(--red-dark);border-radius:6px;
-  box-shadow:10px 10px 0 0 rgba(0,0,0,.28);
+.gg__band{
+  position:absolute;left:0;right:0;top:0;bottom:var(--gg-tuck);
+  display:flex;justify-content:center;align-items:flex-end;
+  pointer-events:none;
+  /* a glow the colour of the film's own edges (#4d0310 as the browser
+     decodes it — ffmpeg reads the same pixels darker) sits behind it, so the frame
+     lands on its own colour and the page darkens around it slowly */
+  background:radial-gradient(ellipse min(720px, 70%) 90% at 50% 60%, #4c0410 0, #4c0410 46%, rgba(76,4,16,0) 100%);
 }
-.gg__film video{display:block;width:100%;height:100%;object-fit:cover}
-.gg__side{display:flex;flex-direction:column;height:var(--h);min-width:0}
+.gg__band video{
+  display:block;height:100%;width:auto;max-width:100%;aspect-ratio:6/5;object-fit:contain;
+  -webkit-mask-image:linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+                     linear-gradient(to bottom, transparent 0, #000 15%, #000 100%);
+  -webkit-mask-composite:source-in;
+          mask-image:linear-gradient(to right, transparent 0, #000 6%, #000 94%, transparent 100%),
+                     linear-gradient(to bottom, transparent 0, #000 15%, #000 100%);
+          mask-composite:intersect;
+}
 
 /* ---------- the player card ---------------------------------------------- */
 .gg__player{
   position:relative;z-index:2;
-  width:100%;
+  width:min(780px, 100%);
   display:grid;grid-template-columns:auto 1fr;align-items:center;gap:30px;
   padding:30px 34px;
   background:var(--red);color:var(--paper);
@@ -179,10 +194,10 @@ h1,p,ul,ol{margin:0;padding:0}
 .gg__get:hover{color:var(--acid)}
 
 /* ---------- the lyric ----------------------------------------------------- */
-.gg__lyrics{position:relative;z-index:2;flex:1 1 auto;min-height:0;width:100%;margin-top:28px}
+.gg__lyrics{position:relative;z-index:2;width:min(760px, 100%);margin:34px auto 0}
 .gg__scroll{
   position:relative;        /* so the lines' offsetTop is measured from here */
-  height:100%;
+  height:clamp(340px, 54vh, 560px);
   overflow-y:auto;overscroll-behavior:contain;
   scroll-behavior:smooth;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);
@@ -190,7 +205,7 @@ h1,p,ul,ol{margin:0;padding:0}
   scrollbar-width:none;
 }
 .gg__scroll::-webkit-scrollbar{width:0}
-.gg__list{list-style:none;margin:0;padding:min(38%, 220px) 0;text-align:center}
+.gg__list{list-style:none;margin:0;padding:38% 0;text-align:center}
 .gg__sec{
   display:block;margin:34px 0 10px;
   font-family:var(--display);font-weight:700;
@@ -258,6 +273,7 @@ html[data-intro] .intro{display:block;position:fixed;inset:0;z-index:9999;pointe
 
 /* ---------- breakpoints --------------------------------------------------- */
 @media (max-height:880px){
+  .gg{--gg-tuck:168px}
   .gg__player{padding:22px 26px;gap:22px}
   .gg__play{width:78px;height:78px;border-radius:7px}
   .gg__play svg{width:34px;height:34px}
@@ -265,20 +281,11 @@ html[data-intro] .intro{display:block;position:fixed;inset:0;z-index:9999;pointe
   .gg__wave{height:50px;margin-top:12px}
   .gg__lyrics{margin-top:22px}
 }
-@media (max-width:1180px){
-  .gg__stage{gap:36px}
-  .gg__title{font-size:42px;line-height:40px}
-}
-/* narrow: the film on top, then the player, then the lyric */
-@media (max-width:1000px){
-  .gg__stage{grid-template-columns:minmax(0, 640px);gap:28px}
-  .gg__film{height:auto;width:min(100%, 480px);justify-self:center}
-  .gg__side{height:auto}
-  .gg__scroll{height:clamp(340px, 54vh, 560px)}
-  .gg__list{padding:38% 0}
-}
+@media (max-height:760px){ .gg{--gg-tuck:110px} }
 @media (max-width:760px){
   .nav{height:84px}
+  .gg{--gg-tuck:150px}
+  .gg__stage{min-height:470px}
   .nav img{width:168px;height:16.8px}
   .gg__player{gap:16px;padding:20px 18px}
   .gg__play{width:68px;height:68px;border-radius:7px;box-shadow:6px 6px 0 0 rgba(0,0,0,.22)}
@@ -345,13 +352,11 @@ sessionStorage.setItem('dp-intro','1');}catch(e){}</script>
   <div class="wrap">
 
     <div class="gg__stage">
-      <div class="gg__film">
-        <video src="post-christmas.mp4" poster="post-christmas.webp" width="810" height="1080"
+      <span class="gg__band">
+        <video src="troupe.mp4" poster="troupe.webp" width="1080" height="900"
                autoplay muted loop playsinline preload="auto" data-film
-               aria-label="From our circus to yours. The Dog &amp; Pony Show troupe — a giraffe, a robot, the ringmaster, a horse, a bear, an elephant and friends — holding a THANK YOU! sign. Happy holidays!"></video>
-      </div>
-
-      <div class="gg__side">
+               aria-label="The Dog &amp; Pony Show troupe — a giraffe, a robot, the ringmaster, a horse, a bear, an elephant and friends — under a string of holiday lights."></video>
+      </span>
 
       <div class="gg__player">
         <button class="gg__play" type="button" data-play aria-label="Play the song">
@@ -375,11 +380,11 @@ sessionStorage.setItem('dp-intro','1');}catch(e){}</script>
         </div>
       </div>
 
+    </div>
+
     <div class="gg__lyrics">
       <div class="gg__scroll" data-scroll>
         <ol class="gg__list" data-list></ol>
-      </div>
-    </div>
       </div>
     </div>
 
