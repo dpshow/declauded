@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>E-mail de Natal · claro e escuro no Gmail</title>
+<title>Holiday email · light and dark mode in Gmail</title>
 <style>
 @font-face{font-family:"Big Shoulders";src:url(../fonts/bigshoulders-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Onest";src:url(../fonts/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -38,39 +38,39 @@ iframe{display:block;border:0;width:640px;height:1200px;background:transparent}
 </head>
 <body>
 <header>
-  <h1>Claro e escuro no Gmail</h1>
-  <p>À esquerda, o e-mail como sai. À direita, a simulação do pior caso: a inversão total que o app do Gmail no iPhone aplica no tema escuro. A simulação segue a mesma regra: toda cor declarada no HTML, de texto ou de fundo, tem a luminosidade invertida, e imagem nenhuma é tocada.</p>
-  <div class="ctl" role="group" aria-label="Largura">
-    <button type="button" data-w="desk" aria-pressed="true">Computador · 640</button>
-    <button type="button" data-w="cel" aria-pressed="false">Celular · 375</button>
+  <h1>Light and dark mode in Gmail</h1>
+  <p>On the left, the email as sent. On the right, a simulation of the worst case: the full color inversion the Gmail app on iPhone applies in dark mode. The simulation follows the same rule: every color declared in the HTML, text or background, has its lightness inverted, and no image is touched.</p>
+  <div class="ctl" role="group" aria-label="Width">
+    <button type="button" data-w="desk" aria-pressed="true">Desktop · 640</button>
+    <button type="button" data-w="cel" aria-pressed="false">Mobile · 375</button>
   </div>
 </header>
 
 <div class="par" id="par">
   <section class="lado claro">
-    <h2>Tema claro</h2>
-    <p class="sub">Gmail no navegador, no Android e no iPhone, todos no tema claro.</p>
-    <div class="moldura"><iframe src="index.html" title="E-mail no tema claro" data-modo="claro"></iframe></div>
+    <h2>Light mode</h2>
+    <p class="sub">Gmail on the web, on Android and on iPhone, all in light mode.</p>
+    <div class="moldura"><iframe src="index.html" title="Email in light mode" data-modo="claro"></iframe></div>
   </section>
   <section class="lado escuro">
-    <h2>Tema escuro · inversão total</h2>
-    <p class="sub">Gmail no iPhone no tema escuro, simulado.</p>
-    <div class="moldura"><iframe src="index.html" title="E-mail no tema escuro, simulação" data-modo="escuro"></iframe></div>
+    <h2>Dark mode · full inversion</h2>
+    <p class="sub">Gmail on iPhone in dark mode, simulated.</p>
+    <div class="moldura"><iframe src="index.html" title="Email in dark mode, simulated" data-modo="escuro"></iframe></div>
   </section>
 </div>
 
 <section class="regras">
-  <h2>As regras, e o que o e-mail faz com cada uma</h2>
+  <h2>The rules, and how the email handles each one</h2>
   <table>
-    <tr><th>Gmail no navegador</th><td>Não mexe no e-mail. O tema escuro escurece só a interface em volta. A peça aparece igual à da esquerda.</td></tr>
-    <tr><th>Gmail no Android</th><td>Inversão parcial: escurece fundos claros e clareia textos escuros que estão sobre eles. O e-mail não tem fundo claro declarado, então quase nada muda.</td></tr>
-    <tr><th>Gmail no iPhone</th><td>Inversão total: troca a luminosidade de toda cor declarada, inclusive fundo que já é escuro. É o caso da direita.</td></tr>
+    <tr><th>Gmail on the web</th><td>Leaves the email alone. Dark mode only darkens the interface around it. The email looks exactly like the one on the left.</td></tr>
+    <tr><th>Gmail on Android</th><td>Partial inversion: it darkens light backgrounds and lightens the dark text on them. This email declares no light background, so almost nothing changes.</td></tr>
+    <tr><th>Gmail on iPhone</th><td>Full inversion: it flips the lightness of every declared color, including backgrounds that are already dark. That is the case on the right.</td></tr>
   </table>
   <ul>
-    <li><strong>A arte toda é imagem</strong> (logo, títulos, a trupe em GIF e o botão vermelho). Nenhum Gmail repinta imagem, então ela fica idêntica nos dois temas.</li>
-    <li><strong>O vinho do fundo é ladrilho de imagem</strong>, não só cor. Se fosse só cor, o iPhone inverteria #3e020a para rosa-claro.</li>
-    <li><strong>O texto do rodapé</strong> é o único texto vivo, porque o Mailchimp exige endereço e descadastro. A cor dele, #a07c80, tem luminosidade perto de 50%, que é o ponto fixo da inversão: no escuro vira um tom vizinho, e o texto continua legível sobre o vinho.</li>
-    <li>O <strong>Outlook de desktop</strong> não é Google, mas vale saber: ele mostra só o primeiro quadro do GIF, e esse quadro funciona sozinho.</li>
+    <li><strong>All of the artwork is images</strong>: the logo, the headlines, the animated troupe and the red button. No version of Gmail repaints images, so the artwork looks identical in both modes.</li>
+    <li><strong>The burgundy background is a tiled image</strong>, not just a color. As a plain color, the iPhone would invert #3e020a into light pink.</li>
+    <li><strong>The footer</strong> is the only live text, because Mailchimp requires the mailing address and the unsubscribe link. Its color, #a07c80, sits near 50% lightness, the point inversion barely moves: in dark mode it turns into a close neighbor and stays readable on the burgundy.</li>
+    <li><strong>Outlook for desktop</strong> is not Google, but worth knowing: it shows only the first frame of the GIF, and that frame works on its own.</li>
   </ul>
 </section>
 
