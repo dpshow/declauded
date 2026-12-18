@@ -103,55 +103,46 @@ h1,p,ul,ol{margin:0;padding:0}
 .nav img{width:200px;height:20px}
 
 /* ---------- the stage -----------------------------------------------------
-   The troupe stands behind the player card, like a band behind a counter:
-   the card covers their feet. The art's background is the page's
-   background, and its edges melt into it with a mask, so there is no box. */
-.gg{padding:0 0 40px;--gg-tuck:210px}
+   The holiday film, whole and framed like a card: no mask, no fade. On a wide
+   screen it stands on the left and the player and the lyric share the column
+   on the right, both exactly as tall as the film. On a phone they stack. */
+.gg{padding:8px 0 40px}
 .gg__stage{
-  position:relative;
-  display:grid;place-items:end center;
-  min-height:clamp(420px, calc(100vh - 150px), 860px);
-  min-height:clamp(420px, calc(100dvh - 150px), 860px);
+  --h:clamp(520px, calc(100vh - 170px), 880px);
+  --h:clamp(520px, calc(100dvh - 170px), 880px);
+  display:grid;grid-template-columns:auto minmax(0, 640px);gap:56px;
+  justify-content:center;align-items:start;
 }
-.gg__band{
-  position:absolute;left:0;right:0;top:0;bottom:var(--gg-tuck);
-  display:flex;justify-content:center;align-items:flex-end;
-  pointer-events:none;
+.gg__film{
+  height:var(--h);aspect-ratio:3/4;
+  background:#3e010a;overflow:hidden;
+  border:.5px solid var(--red-dark);border-radius:6px;
+  box-shadow:10px 10px 0 0 rgba(0,0,0,.28);
 }
-.gg__band img{
-  height:100%;width:auto;max-width:min(1400px, 100vw);object-fit:contain;
-  -webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
-          mask-image:radial-gradient(ellipse 50% 50% at 50% 50%, #000 62%, transparent 100%);
-  /* the volume makes the troupe jump: --lvl comes from the audio analyser
-     and stays 0 without WebAudio, so without it the picture just stands */
-  transform-origin:50% 100%;
-  transform:scale(calc(1 + var(--lvl, 0) * .045)) translateY(calc(var(--lvl, 0) * -9px));
-  transition:transform .08s linear;
-}
-@keyframes gg-tremor{0%,100%{rotate:-.45deg} 50%{rotate:.45deg}}
-.gg.is-playing .gg__band img{animation:gg-tremor .4s ease-in-out infinite}
+.gg__film video{display:block;width:100%;height:100%;object-fit:cover}
+.gg__side{display:flex;flex-direction:column;height:var(--h);min-width:0}
 
 /* ---------- the player card ---------------------------------------------- */
 .gg__player{
   position:relative;z-index:2;
-  width:min(780px, 100%);
+  width:100%;
   display:grid;grid-template-columns:auto 1fr;align-items:center;gap:30px;
   padding:30px 34px;
-  background:var(--paper);color:var(--red-dark);
+  background:var(--red);color:var(--paper);
   border:.5px solid var(--red-dark);border-radius:6px;
   box-shadow:10px 10px 0 0 rgba(0,0,0,.28);
 }
 .gg__eyebrow{
   font-family:var(--display);font-weight:700;
   font-variation-settings:'opsz' 14,'wght' 700;
-  font-size:19px;line-height:1;text-transform:uppercase;color:var(--red);
+  font-size:19px;line-height:1;text-transform:uppercase;color:var(--acid);
   margin:0 0 10px;
 }
 .gg__title{
   margin:0;
   font-family:var(--display);font-weight:800;
   font-variation-settings:'opsz' 72,'wght' 800;
-  font-size:52px;line-height:48px;text-transform:uppercase;color:var(--red-dark);
+  font-size:52px;line-height:48px;text-transform:uppercase;color:var(--paper);
 }
 .gg__play{
   display:grid;place-items:center;
@@ -159,7 +150,7 @@ h1,p,ul,ol{margin:0;padding:0}
   border-radius:9px;cursor:pointer;
   background:var(--acid);color:var(--red);
   border:.5px solid var(--red-dark);
-  box-shadow:8px 8px 0 0 rgba(0,0,0,.16);
+  box-shadow:8px 8px 0 0 rgba(0,0,0,.22);
   transition:transform .2s ease;
 }
 .gg__play:hover{transform:scale(1.06)}
@@ -174,24 +165,24 @@ h1,p,ul,ol{margin:0;padding:0}
 
 /* ---------- the wave ------------------------------------------------------ */
 .gg__wave{position:relative;height:64px;margin-top:16px;cursor:pointer;touch-action:none}
-.gg__wave:focus-visible{outline:2px solid var(--red);outline-offset:6px;border-radius:3px}
+.gg__wave:focus-visible{outline:2px solid var(--acid);outline-offset:6px;border-radius:3px}
 .gg__bars{position:absolute;inset:0;display:flex;align-items:center;gap:2px}
-.gg__bars i{flex:1 1 0;min-width:0;border-radius:2px;background:#ded7c8}
+.gg__bars i{flex:1 1 0;min-width:0;border-radius:2px;background:rgba(250,245,235,.32)}
 .gg__bars--fill{clip-path:inset(0 calc(100% - var(--p, 0%)) 0 0)}
-.gg__bars--fill i{background:var(--red)}
+.gg__bars--fill i{background:var(--acid)}
 .gg__times{
   display:flex;justify-content:space-between;margin-top:8px;
-  font:400 15px/1 var(--body);color:var(--red-dark);
+  font:400 15px/1 var(--body);color:var(--paper);
   font-variant-numeric:tabular-nums;
 }
 .gg__get{border-bottom:1px solid currentColor}
-.gg__get:hover{color:var(--red)}
+.gg__get:hover{color:var(--acid)}
 
 /* ---------- the lyric ----------------------------------------------------- */
-.gg__lyrics{position:relative;z-index:2;width:min(760px, 100%);margin:34px auto 0}
+.gg__lyrics{position:relative;z-index:2;flex:1 1 auto;min-height:0;width:100%;margin-top:28px}
 .gg__scroll{
   position:relative;        /* so the lines' offsetTop is measured from here */
-  height:clamp(340px, 54vh, 560px);
+  height:100%;
   overflow-y:auto;overscroll-behavior:contain;
   scroll-behavior:smooth;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 14%,#000 86%,transparent 100%);
@@ -199,7 +190,7 @@ h1,p,ul,ol{margin:0;padding:0}
   scrollbar-width:none;
 }
 .gg__scroll::-webkit-scrollbar{width:0}
-.gg__list{list-style:none;margin:0;padding:38% 0;text-align:center}
+.gg__list{list-style:none;margin:0;padding:min(38%, 220px) 0;text-align:center}
 .gg__sec{
   display:block;margin:34px 0 10px;
   font-family:var(--display);font-weight:700;
@@ -267,7 +258,6 @@ html[data-intro] .intro{display:block;position:fixed;inset:0;z-index:9999;pointe
 
 /* ---------- breakpoints --------------------------------------------------- */
 @media (max-height:880px){
-  .gg{--gg-tuck:168px}
   .gg__player{padding:22px 26px;gap:22px}
   .gg__play{width:78px;height:78px;border-radius:7px}
   .gg__play svg{width:34px;height:34px}
@@ -275,21 +265,29 @@ html[data-intro] .intro{display:block;position:fixed;inset:0;z-index:9999;pointe
   .gg__wave{height:50px;margin-top:12px}
   .gg__lyrics{margin-top:22px}
 }
-@media (max-height:760px){ .gg{--gg-tuck:100px} }
+@media (max-width:1180px){
+  .gg__stage{gap:36px}
+  .gg__title{font-size:42px;line-height:40px}
+}
+/* narrow: the film on top, then the player, then the lyric */
+@media (max-width:1000px){
+  .gg__stage{grid-template-columns:minmax(0, 640px);gap:28px}
+  .gg__film{height:auto;width:min(100%, 480px);justify-self:center}
+  .gg__side{height:auto}
+  .gg__scroll{height:clamp(340px, 54vh, 560px)}
+  .gg__list{padding:38% 0}
+}
 @media (max-width:760px){
   .nav{height:84px}
   .nav img{width:168px;height:16.8px}
-  .gg{--gg-tuck:150px}
-  .gg__stage{min-height:480px}
   .gg__player{gap:16px;padding:20px 18px}
-  .gg__play{width:68px;height:68px;border-radius:7px;box-shadow:6px 6px 0 0 rgba(0,0,0,.16)}
+  .gg__play{width:68px;height:68px;border-radius:7px;box-shadow:6px 6px 0 0 rgba(0,0,0,.22)}
   .gg__play svg{width:30px;height:30px}
   .gg__title{font-size:34px;line-height:32px}
   .gg__eyebrow{font-size:16px;margin-bottom:6px}
   .gg__wave{height:46px;margin-top:10px}
   .gg__bars i:nth-child(2n){display:none}   /* half the bars fit better */
   .gg__line{font-size:20px;line-height:27px}
-  .gg__band img{max-width:none;width:auto}
 }
 @media (max-width:420px){
   .gg__title{font-size:29px;line-height:28px}
@@ -301,8 +299,6 @@ html[data-intro] .intro{display:block;position:fixed;inset:0;z-index:9999;pointe
   .intro,.snow{display:none !important}
   .gg__scroll{scroll-behavior:auto}
   .gg__line.is-now{transform:none}
-  .gg.is-playing .gg__band img{animation:none}
-  .gg__band img{transition:none;transform:none}
 }
 </style>
 <script>/* same curtain as the site: decided before the first paint */
@@ -349,10 +345,13 @@ sessionStorage.setItem('dp-intro','1');}catch(e){}</script>
   <div class="wrap">
 
     <div class="gg__stage">
-      <span class="gg__band" aria-hidden="true">
-        <img src="troupe.webp" srcset="troupe-900.webp 900w, troupe.webp 1800w" sizes="(max-width:760px) 900px, 1400px"
-             alt="" width="1800" height="1233" fetchpriority="high" decoding="async">
-      </span>
+      <div class="gg__film">
+        <video src="post-christmas.mp4" poster="post-christmas.webp" width="810" height="1080"
+               autoplay muted loop playsinline preload="auto" data-film
+               aria-label="From our circus to yours. The Dog &amp; Pony Show troupe — a giraffe, a robot, the ringmaster, a horse, a bear, an elephant and friends — holding a THANK YOU! sign. Happy holidays!"></video>
+      </div>
+
+      <div class="gg__side">
 
       <div class="gg__player">
         <button class="gg__play" type="button" data-play aria-label="Play the song">
@@ -375,11 +374,12 @@ sessionStorage.setItem('dp-intro','1');}catch(e){}</script>
           </p>
         </div>
       </div>
-    </div>
 
     <div class="gg__lyrics">
       <div class="gg__scroll" data-scroll>
         <ol class="gg__list" data-list></ol>
+      </div>
+    </div>
       </div>
     </div>
 
@@ -531,7 +531,7 @@ sessionStorage.setItem('dp-intro','1');}catch(e){}</script>
     if (!audio.paused) frame = requestAnimationFrame(tick);
   }
 
-  /* ---- the bass that makes the troupe jump ------------------------------ */
+  /* ---- the bass that pushes the snow ------------------------------ */
   let ana = null, buf = null, lvl = 0;
   function connect() {
     if (ana || !window.AudioContext) return;
@@ -637,6 +637,12 @@ sessionStorage.setItem('dp-intro','1');}catch(e){}</script>
     scroller.scrollTop = first.offsetTop - scroller.clientHeight / 2 + first.offsetHeight / 2;
     scroller.style.scrollBehavior = '';
   })();
+
+  /* reduced motion: the film holds still on its first frame */
+  const film = document.querySelector('[data-film]');
+  if (film && matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    film.removeAttribute('autoplay'); film.pause();
+  }
 
   paint();
 })();
