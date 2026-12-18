@@ -24,9 +24,19 @@ If the song or the lyric changes:
 5. `python3 _tools/alinha.py` (Suno's words and line times, whisper's word times)
 6. `python3 _tools/build.py`
 
+## The THANK YOU! on the sign
+
+The clean film came with the ringmaster's sign blank. `_tools/placa.py` finds
+the sign's four corners in every frame and lays `_src/thank-you.png` into it
+in perspective, only where there is paper (hands and bow stay in front):
+
+    python3 _tools/placa.py "Post Christmas - Clean Loop.mp4" _src/thank-you.png _src/troupe-master.mp4
+    ffmpeg -i _src/troupe-master.mp4 -an -vf crop=1080:900:0:200 -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart troupe.mp4
+    ffmpeg -i _src/troupe-master.mp4 -frames:v 1 -vf crop=1080:900:0:200 -c:v libwebp -quality 80 troupe.webp
+
 ## Files
 
 - `what-the-claude.m4a`: the song, AAC 160k
-- `troupe.mp4`, `troupe.webp`: the troupe behind the player (Post Christmas - Clean Loop.mp4, cropped to 1080×900 from y=200, no sound) and its first frame
+- `troupe.mp4`, `troupe.webp`: the troupe behind the player (Post Christmas - Clean Loop.mp4, with THANK YOU! on the sign, cropped to 1080×900 from y=200, no sound) and its first frame
 - `share.jpg`: the 1200×630 link preview
 - `fonts/`: Big Shoulders and Onest, SIL Open Font License 1.1
