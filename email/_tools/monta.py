@@ -35,6 +35,17 @@ FUNDO = "#3e020a"        # = borda.FUNDO        # borda da arte: o que fica em v
 MIOLO = "#4a0410"        # o meio da arte: o que fica atras das fatias
 TEXTO = "#a07c80"        # rodape: rosa-papel apagado, L = 56%
 
+# As mesmas redes e enderecos do e-mail de Thanksgiving (dp-thanksgiving/
+# build1-fatias.py). Os icones saem de redes.py.
+REDES = [
+    ("linkedin", "https://www.linkedin.com/company/dog-pony-show/", "LinkedIn"),
+    ("instagram", "https://www.instagram.com/heyitsdpshow/", "Instagram"),
+    ("x", "https://x.com/dpshowsj", "X"),
+    ("facebook", "https://www.facebook.com/dpshowsj1", "Facebook"),
+    ("mail", "mailto:sales@dpshow.com", "Email"),
+    ("site", SITE, "Website"),
+]
+
 FATIAS = [
     # arquivo, altura na arte de 1080, link, alt
     ("00-logo.jpg", 135, SITE, "Dog & Pony"),
@@ -79,6 +90,20 @@ def tabela():
             % (LARG, LARG, "\n".join(linhas)))
 
 
+def redes():
+    """A fileira de icones, centrada. Cada um: imagem de 40 (o quadrado tem 34
+    e o resto e a sombra e o fundo), 6 px de respiro de cada lado."""
+    tds = "".join(
+        '<td style="padding:0 6px;font-size:0;line-height:0;">'
+        '<a href="%s" target="_blank" style="text-decoration:none;">'
+        '<img src="{{BASE}}/rede-%s.png" width="40" height="40" alt="%s" '
+        'style="display:block;width:40px;height:40px;border:0;color:%s;'
+        'font-family:Arial,sans-serif;font-size:11px;" /></a></td>' % (href, nome, alt, TEXTO)
+        for nome, href, alt in REDES)
+    return ('<table role="presentation" align="center" border="0" cellpadding="0" '
+            'cellspacing="0" style="margin:0 auto;border-collapse:collapse;"><tr>%s</tr></table>' % tds)
+
+
 def main():
     fora = ladrilho(FUNDO, "bg" + FUNDO[1:] + ".png")
     # Rodape sem caixa branca (Felipe, 18/12): texto vivo direto no vinho da
@@ -91,7 +116,8 @@ def main():
     rodape = f'''    <mj-wrapper background-url="{{{{BASE}}}}/{fora}" background-repeat="repeat" background-color="{FUNDO}" padding="8px 20px 0 20px" css-class="rodape">
       <mj-section padding="0">
       <mj-column>
-        <mj-image src="{{{{BASE}}}}/fio.png" width="560px" height="1px" alt="" padding="0 0 22px 0" />
+        <mj-raw>{redes()}</mj-raw>
+        <mj-image src="{{{{BASE}}}}/fio.png" width="560px" height="1px" alt="" padding="28px 0 22px 0" />
         <mj-text {P} padding="0 0 10px 0">Our mailing address is:<br />*|LIST:ADDRESSLINE|*</mj-text>
         <mj-text {P} padding="0 0 10px 0">Want to change how you receive these emails?<br /><a href="*|UPDATE_PROFILE|*" {A}>Update your preferences</a> &nbsp;·&nbsp; <a href="*|UNSUB|*" {A}>Unsubscribe from this list</a></mj-text>
         <mj-text {P} padding="0"><a href="{VCARD}" {A}>Add us to your address book</a> &nbsp;·&nbsp; <a href="*|ARCHIVE|*" {A}>View in browser</a></mj-text>
@@ -156,6 +182,10 @@ def main():
         v = hashlib.md5(open(os.path.join(IMG, n), "rb").read()).hexdigest()[:8]
         return "img/%s?v=%s" % (n, v)
     prev = re.sub(r"\{\{BASE\}\}/([A-Za-z0-9_.-]+)", carimbo, t)
+    # no preview, o endereco como o Mailchimp o preenche (visto no envio de
+    # Thanksgiving), para julgar o acabamento; o HTML do Mailchimp segue com a tag
+    prev = prev.replace("*|LIST:ADDRESSLINE|*",
+                        "Dog &amp; Pony Show, Inc. &middot; PO Box 8261 &middot; San Jose, CA 95155 &middot; USA")
     assert "{{BASE}}" not in prev
     open(os.path.join(ROOT, "index.html"), "w").write(prev)
     usadas = sorted(set(re.findall(r"\{\{BASE\}\}/([A-Za-z0-9_.-]+)", t)))

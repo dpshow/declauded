@@ -49,6 +49,7 @@ Preview: https://dpshow.github.io/declauded/email/ — logo no topo, a arte do p
 ```bash
 python3 email/_tools/fatias.py                      # corta Post Christmas.jpg e desenha o botão
 python3 email/_tools/gif.py "<Thank You Glow Loop.mp4>" email/img/02-trupe.gif 12 24 640 3
+python3 email/_tools/redes.py                       # ícones das redes, do sprite da página
 python3 email/_tools/monta.py                       # natal.mjml -> index.html (preview)
 python3 email/_tools/monta.py --mailchimp           # depois de subir as imagens no Content Studio
 ```
