@@ -42,7 +42,7 @@
         <mj-image src="{{BASE}}/fio.png" width="560px" height="1px" alt="" padding="28px 0 22px 0" />
         <mj-text align="center" color="#a07c80" font-size="13px" line-height="20px" padding="0 0 10px 0">Our mailing address is:<br />Dog &amp; Pony Show, Inc. &middot; PO Box 8261<span class="sj-sep" style="display:none;"> &middot; </span><br class="sj-br" />San Jose, CA 95155 &middot; USA</mj-text>
         <mj-text align="center" color="#a07c80" font-size="13px" line-height="20px" padding="0 0 10px 0">Want to change how you receive these emails?<br /><a href="*|UPDATE_PROFILE|*" style="color:#a07c80;text-decoration:underline;">Update your preferences</a> &nbsp;·&nbsp; <a href="*|UNSUB|*" style="color:#a07c80;text-decoration:underline;">Unsubscribe from this list</a></mj-text>
-        <mj-text align="center" color="#a07c80" font-size="13px" line-height="20px" padding="0"><a href="https://dpshow.us7.list-manage.com/vcard?u=ac60e7b971c01a0e0e4b8af52&amp;id=493be9ad81" style="color:#a07c80;text-decoration:underline;">Add us to your address book</a> &nbsp;·&nbsp; <a href="*|ARCHIVE|*" style="color:#a07c80;text-decoration:underline;">View in browser</a></mj-text>
+        <mj-text align="center" color="#a07c80" font-size="13px" line-height="20px" padding="0"><a href="https://dpshow.us7.list-manage.com/vcard?u=ac60e7b971c01a0e0e4b8af52&amp;id=493be9ad81" style="color:#a07c80;text-decoration:underline;">Add us to your address book</a><br /><a href="*|ARCHIVE|*" style="color:#a07c80;text-decoration:underline;">View in browser</a></mj-text>
       </mj-column>
       </mj-section>
     </mj-wrapper>

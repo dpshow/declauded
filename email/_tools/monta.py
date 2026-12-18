@@ -129,7 +129,7 @@ def main():
         <mj-image src="{{{{BASE}}}}/fio.png" width="560px" height="1px" alt="" padding="28px 0 22px 0" />
         <mj-text {P} padding="0 0 10px 0">Our mailing address is:<br />{ENDERECO}</mj-text>
         <mj-text {P} padding="0 0 10px 0">Want to change how you receive these emails?<br /><a href="*|UPDATE_PROFILE|*" {A}>Update your preferences</a> &nbsp;·&nbsp; <a href="*|UNSUB|*" {A}>Unsubscribe from this list</a></mj-text>
-        <mj-text {P} padding="0"><a href="{VCARD}" {A}>Add us to your address book</a> &nbsp;·&nbsp; <a href="*|ARCHIVE|*" {A}>View in browser</a></mj-text>
+        <mj-text {P} padding="0"><a href="{VCARD}" {A}>Add us to your address book</a><br /><a href="*|ARCHIVE|*" {A}>View in browser</a></mj-text>
       </mj-column>
       </mj-section>
     </mj-wrapper>
