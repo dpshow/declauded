@@ -18,7 +18,7 @@ import cv2
 import numpy as np
 from PIL import Image
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from borda import esfuma
+from borda import esfuma, campo
 
 ARTE = ("/Users/felipeprecoma/Documents/FELIPE/_CLIENTES/D&P/D&P Show/"
         "DP1000 Holiday Social Media Blast/_2026/12 DECEMBER/Post Christmas.jpg")
@@ -69,6 +69,27 @@ lut = [np.clip(np.arange(256) * g + o + 0.5, 0, 255).astype(np.uint8) for g, o i
 calibra = lambda f: np.stack([lut[c][f[..., c]] for c in range(3)], -1)
 quadros = [calibra(f) for f in quadros]
 base = calibra(base)
+
+# o mesmo desconto de vinheta das fatias (borda.py), no recorte do GIF
+arte_full = np.asarray(Image.open(ARTE).convert("RGB"))
+D = cv2.resize(campo(arte_full)[Y0:Y1], (W, H), interpolation=cv2.INTER_AREA)[..., ::-1]
+desconta = lambda f: np.clip(f.astype(np.float32) - D + 0.5, 0, 255).astype(np.uint8)
+quadros = [desconta(f) for f in quadros]
+base = desconta(base)
+# As primeiras e ultimas linhas do GIF se fundem na arte do jpg (ja
+# aplainada): sao as linhas que encostam nas fatias de cima e de baixo, e
+# assim a emenda cai em pixel igual dos dois lados.
+arteC = np.clip(cv2.resize(arte_full[Y0:Y1].astype(np.float32), (W, H),
+                interpolation=cv2.INTER_AREA)[..., ::-1] - D + 0.5, 0, 255)
+KV = 16
+rampa = np.ones(H, np.float32)
+rampa[:KV] = np.linspace(0, 1, KV)
+rampa[-KV:] = np.linspace(1, 0, KV)
+rampa = rampa[:, None, None]
+funde = lambda f: (f.astype(np.float32) * rampa + arteC * (1 - rampa) + 0.5).astype(np.uint8)
+base = funde(base)
+quadros = [funde(f) for f in quadros]
+
 k = np.ones((KD, KD), np.uint8)
 frac = []
 saida = []

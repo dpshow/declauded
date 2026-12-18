@@ -55,5 +55,5 @@ python3 email/_tools/monta.py --mailchimp           # depois de subir as imagens
 ```
 
 - `gif.py` calibra a cor do vídeo pela arte (o vídeo decodifica mais escuro) e só redesenha o que se move: ~3 MB.
-- `borda.py` esfuma as laterais de toda fatia para a cor do fundo; sem isso a coluna vira uma caixa.
+- `borda.py` aplaina a vinheta da arte nas laterais (o fundo cai exatamente no #3e020a na borda) e o `gif.py` funde as primeiras e últimas linhas do GIF na arte: sem isso a coluna aparecia como uma caixa mais clara.
 - No Outlook de desktop o GIF fica parado no primeiro quadro, que funciona sozinho.

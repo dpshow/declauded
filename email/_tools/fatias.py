@@ -20,7 +20,7 @@ import os, sys
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from borda import esfuma
+from borda import esfuma, campo, aplana
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = ("/Users/felipeprecoma/Documents/FELIPE/_CLIENTES/D&P/D&P Show/"
@@ -37,6 +37,9 @@ SOMBRA = (40, 0, 6)        # sombra deslocada, como o player
 
 arte = Image.open(SRC).convert("RGB")
 assert arte.size == (1080, 1440), arte.size
+# a arte ja sai com a vinheta aplainada nas laterais (borda.py); todas as
+# fatias, e as faixas montadas a partir dela, herdam isso
+arte = Image.fromarray(aplana(np.asarray(arte), campo(np.asarray(arte))))
 os.makedirs(IMG, exist_ok=True)
 
 
