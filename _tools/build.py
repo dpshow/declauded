@@ -38,6 +38,12 @@ html = (molde
         .replace("__DUR__", f"{int(dur // 60)}:{int(dur % 60):02d}")
         .replace("__LOW__", f"{low:.0f}")
         .replace("__SPAN__", f"{max(20, top - low):.0f}"))
+# carimbo de versao na midia: o Pages guarda arquivo em cache por 10 min, e
+# sem isso uma troca de video com o mesmo nome demora a aparecer
+import hashlib
+for arq in ("troupe.mp4", "troupe.webp", "what-the-claude.m4a", "share.jpg"):
+    v = hashlib.md5(open(arq, "rb").read()).hexdigest()[:8]
+    html = re.sub(r'(?<=[="/])' + re.escape(arq) + r'(?=")', f"{arq}?v={v}", html)
 assert not re.search(r"__[A-Z]{2,}__", html), "placeholder sobrando"
 open("index.html", "w", encoding="utf-8").write(html)
 print(f"index.html {len(html)/1024:.1f} KB · grave {low:.0f}..{top:.0f}")
