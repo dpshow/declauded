@@ -53,7 +53,7 @@ REDES = [
     ("x", "https://x.com/dpshowsj", "X"),
     ("facebook", "https://www.facebook.com/dpshowsj1", "Facebook"),
     ("mail", "mailto:hello@dpshow.com", "Email"),
-    ("site", SITE, "Website"),
+    ("site", "https://archive.dpshow.com/", "Website"),   # por enquanto (Felipe, 18/12), como no Thanksgiving
 ]
 
 FATIAS = [
