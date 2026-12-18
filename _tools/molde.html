@@ -87,7 +87,10 @@ body{
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
 h1,p,ul,ol{margin:0;padding:0}
-.wrap{width:min(1600px, 100% - var(--gut)*2);margin-inline:auto;position:relative;z-index:2}
+/* no z-index here: the stage's glow (z 0) must sit UNDER the snow (z 1), and
+   the header, player, lyrics and footer (z 2 each) over it */
+.wrap{width:min(1600px, 100% - var(--gut)*2);margin-inline:auto;position:relative}
+.nav{z-index:2}
 .skip{position:absolute;left:-9999px;top:0;background:var(--acid);color:var(--red-dark);padding:10px 16px;z-index:99}
 .skip:focus{left:12px;top:12px}
 :focus-visible{outline:2px solid var(--acid);outline-offset:3px}
@@ -122,10 +125,21 @@ h1,p,ul,ol{margin:0;padding:0}
   position:absolute;left:0;right:0;top:0;bottom:var(--gg-tuck);
   display:flex;justify-content:center;align-items:flex-end;
   pointer-events:none;
-  /* a glow the colour of the film's own edges (#4d0310 as the browser
-     decodes it — ffmpeg reads the same pixels darker) sits behind it, so the frame
-     lands on its own colour and the page darkens around it slowly */
-  background:radial-gradient(ellipse min(720px, 70%) 90% at 50% 60%, #4c0410 0, #4c0410 46%, rgba(76,4,16,0) 100%);
+  /* a glow the colour of the film's own edges sits behind it, so the frame
+     lands on its own colour and the page darkens around it slowly. The film's
+     vignette is flattened to one colour along its sides and top
+     (_tools/filme.py). Video and CSS colour go through different colour
+     management, so this glow was matched on screen, not by numbers: #57040b
+     renders as the film's edge does. Plain lengths in the ellipse size: with
+     min() in it the whole declaration was dropped and there was no glow. */
+  z-index:0;
+}
+/* the glow lives on a box larger than the band, so it melts away completely
+   before any edge: painted on the band itself it was clipped into a rectangle */
+.gg__band::before{
+  content:"";position:absolute;z-index:-1;
+  top:-60%;bottom:-40%;left:-25%;right:-25%;
+  background:radial-gradient(closest-side, #57040b 0, #57040b 62%, rgba(87,4,11,0) 100%);
 }
 .gg__band video{
   display:block;height:100%;width:auto;max-width:100%;aspect-ratio:6/5;object-fit:contain;

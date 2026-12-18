@@ -29,8 +29,9 @@ If the song or the lyric changes:
 `troupe.mp4` comes from `Post Christmas - Thank You Glow Loop.mp4` (the
 designer's own cut: no type, no logo, THANK YOU! on the sign with a glow):
 
-    ffmpeg -i "Post Christmas - Thank You Glow Loop.mp4" -an -vf crop=1080:900:0:200 -c:v libx264 -preset slow -crf 23 -pix_fmt yuv420p -movflags +faststart troupe.mp4
-    ffmpeg -i "Post Christmas - Thank You Glow Loop.mp4" -frames:v 1 -vf crop=1080:900:0:200 -c:v libwebp -quality 80 troupe.webp
+    python3 _tools/filme.py "Post Christmas - Thank You Glow Loop.mp4"   # writes troupe.mp4 + troupe.webp
+
+`filme.py` flattens the film's vignette along its sides and top so the frame lands on one colour, and encodes in BT.709 (tagged) so the browser shows the colours as written. The glow behind it in the page (`.gg__band::before`, #57040b) was matched on screen, since video and CSS colour go through different colour management.
 
 `_tools/placa.py` is the earlier route, kept in case it is needed again: it
 tracks the sign's corners frame by frame and lays a PNG onto a blank sign.
