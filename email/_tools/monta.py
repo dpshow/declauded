@@ -9,8 +9,8 @@ Mesmo molde do e-mail de Thanksgiving (dp-thanksgiving/build2-mjml.py):
   fio de 1 px entre fatias no celular. Cor declarada o Gmail inverte no tema
   escuro; imagem ele nao toca;
 - o rodape e o unico texto vivo (o Mailchimp exige endereco e descadastro),
-  numa caixa branca de ladrilho, com texto #767676: perto de 50% de luminancia,
-  que e o ponto fixo da inversao do Gmail.
+  direto no vinho (ladrilho), com texto de luminosidade perto de 50%, que e o
+  ponto fixo da inversao do Gmail.
 
 O preview e servido em dpshow.github.io/declauded/email/, entao {{BASE}} vira
 "img" com carimbo ?v=. Para o Mailchimp, as imagens precisam estar no Content
@@ -33,14 +33,16 @@ PREVIA = "We DeClauded Christmas. Press play, sing along, and happy holidays fro
 
 FUNDO = "#3e020a"        # = borda.FUNDO        # borda da arte: o que fica em volta da coluna
 MIOLO = "#4a0410"        # o meio da arte: o que fica atras das fatias
+TEXTO = "#a07c80"        # rodape: rosa-papel apagado, L = 56%
 
 FATIAS = [
     # arquivo, altura na arte de 1080, link, alt
-    ("01-topo.jpg", 243, SONG, "From our circus to yours."),
+    ("00-logo.jpg", 135, SITE, "Dog & Pony"),
+    ("01-topo.jpg", 189, SONG, "From our circus to yours."),
     ("02-trupe.gif", 783, SONG, "The Dog & Pony troupe waving a THANK YOU! sign"),
     ("03-holidays.jpg", 189, SONG, "Happy holidays!"),
     ("04-ouvir.png", 216, SONG, "Listen to our holiday song: What the Claude?!"),
-    ("05-logo.jpg", 225, SITE, "Dog & Pony"),
+    ("05-pe.jpg", 54, SONG, ""),
 ]
 
 
@@ -79,22 +81,25 @@ def tabela():
 
 def main():
     fora = ladrilho(FUNDO, "bg" + FUNDO[1:] + ".png")
-    branco = ladrilho("#ffffff", "bgffffff.png")
-    T = 'align="center" color="#767676" font-size="15px"'
-    A = 'style="color:#767676;text-decoration:underline;"'
-    rodape = f'''    <mj-wrapper background-url="{{{{BASE}}}}/{fora}" background-repeat="repeat" background-color="{FUNDO}" padding="24px 20px 0 20px">
-      <mj-section background-url="{{{{BASE}}}}/{branco}" background-repeat="repeat" background-color="#ffffff" padding="16px 12px" css-class="rodape">
+    # Rodape sem caixa branca (Felipe, 18/12): texto vivo direto no vinho da
+    # arte, que e ladrilho de imagem e o Gmail nao repinta. A cor do texto tem
+    # luminosidade (HSL) perto de 50%: a inversao total do Gmail no iPhone
+    # troca L por 1-L, e um tom no meio fica legivel nos dois temas.
+    C = TEXTO
+    A = f'style="color:{C};text-decoration:underline;"'
+    P = f'align="center" color="{C}" font-size="13px" line-height="20px"'
+    rodape = f'''    <mj-wrapper background-url="{{{{BASE}}}}/{fora}" background-repeat="repeat" background-color="{FUNDO}" padding="8px 20px 0 20px" css-class="rodape">
+      <mj-section padding="0">
       <mj-column>
-        <mj-text {T} line-height="18px">Our mailing address is:<br />*|LIST:ADDRESSLINE|*</mj-text>
-        <mj-text {T} line-height="23px"><a href="{VCARD}" {A}>Add us to your address book</a></mj-text>
-        <mj-text {T} line-height="23px">Want to change how you receive these emails?</mj-text>
-        <mj-text {T} line-height="23px">You can <a href="*|UPDATE_PROFILE|*" {A}>update your preferences</a> or <a href="*|UNSUB|*" {A}>unsubscribe from this list</a>.</mj-text>
-        <mj-text {T} line-height="23px"><a href="*|ARCHIVE|*" {A}>View in Browser</a></mj-text>
+        <mj-image src="{{{{BASE}}}}/fio.png" width="560px" height="1px" alt="" padding="0 0 22px 0" />
+        <mj-text {P} padding="0 0 10px 0">Our mailing address is:<br />*|LIST:ADDRESSLINE|*</mj-text>
+        <mj-text {P} padding="0 0 10px 0">Want to change how you receive these emails?<br /><a href="*|UPDATE_PROFILE|*" {A}>Update your preferences</a> &nbsp;·&nbsp; <a href="*|UNSUB|*" {A}>Unsubscribe from this list</a></mj-text>
+        <mj-text {P} padding="0"><a href="{VCARD}" {A}>Add us to your address book</a> &nbsp;·&nbsp; <a href="*|ARCHIVE|*" {A}>View in browser</a></mj-text>
       </mj-column>
       </mj-section>
     </mj-wrapper>
     <mj-wrapper background-url="{{{{BASE}}}}/{fora}" background-repeat="repeat" background-color="{FUNDO}" padding="0">
-      <mj-section padding="0"><mj-column><mj-spacer height="24px" /></mj-column></mj-section>
+      <mj-section padding="0"><mj-column><mj-spacer height="36px" /></mj-column></mj-section>
     </mj-wrapper>'''
 
     mjml = f'''<mjml>
@@ -111,7 +116,7 @@ def main():
     <mj-style>
       body {{ background-color:{FUNDO}; }}
       img {{ -ms-interpolation-mode:bicubic; }}
-      .rodape a {{ color:#767676; }}
+      .rodape a {{ color:{TEXTO}; }}
     </mj-style>
   </mj-head>
   <mj-body background-color="{FUNDO}" width="{LARG}px">
@@ -134,6 +139,16 @@ def main():
     if r.returncode or not os.path.exists(saida):
         print(r.stdout, r.stderr); sys.exit("mjml falhou")
     t = open(saida).read()
+    # O div de fora (largura toda) sai do MJML so com cor declarada. No iPhone
+    # o Gmail inverte essa cor e o vinho em volta da coluna viraria rosa-claro:
+    # ele tambem leva o ladrilho, que imagem o Gmail nao toca.
+    alvo = 'lang="und" dir="auto" style="word-spacing:normal;background-color:%s;"' % FUNDO
+    assert alvo in t, "o div de fora do MJML mudou"
+    t = t.replace(alvo, 'lang="en" dir="ltr" style="word-spacing:normal;background-color:%s;'
+                  "background-image:url('{{BASE}}/%s');background-repeat:repeat;\"" % (FUNDO, fora))
+    t = t.replace('<body style="word-spacing:normal;background-color:%s;">' % FUNDO,
+                  '<body style="word-spacing:normal;background-color:%s;" background="{{BASE}}/%s">' % (FUNDO, fora))
+    open(saida, "w").write(t)
 
     # preview: {{BASE}} -> img/<arq>?v=<md5>, para o cache de 10 min do Pages
     def carimbo(m):

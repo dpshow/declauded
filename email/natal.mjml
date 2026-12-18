@@ -12,7 +12,7 @@
     <mj-style>
       body { background-color:#3e020a; }
       img { -ms-interpolation-mode:bicubic; }
-      .rodape a { color:#767676; }
+      .rodape a { color:#a07c80; }
     </mj-style>
   </mj-head>
   <mj-body background-color="#3e020a" width="640px">
@@ -22,27 +22,27 @@
     <mj-wrapper background-url="{{BASE}}/bg3e020a.png" background-repeat="repeat" background-color="#3e020a" padding="0">
       <mj-section padding="0"><mj-column><mj-raw>
       <table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" width="640" style="width:100%;max-width:640px;border-collapse:collapse;margin:0 auto;">
-        <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.github.io/declauded/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/01-topo.jpg" width="640" height="144" alt="From our circus to yours." style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
+        <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.com/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/00-logo.jpg" width="640" height="80" alt="Dog &amp; Pony" style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
+        <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.github.io/declauded/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/01-topo.jpg" width="640" height="112" alt="From our circus to yours." style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
         <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.github.io/declauded/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/02-trupe.gif" width="640" height="464" alt="The Dog &amp; Pony troupe waving a THANK YOU! sign" style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
         <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.github.io/declauded/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/03-holidays.jpg" width="640" height="112" alt="Happy holidays!" style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
         <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.github.io/declauded/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/04-ouvir.png" width="640" height="128" alt="Listen to our holiday song: What the Claude?!" style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
-        <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.com/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/05-logo.jpg" width="640" height="133" alt="Dog &amp; Pony" style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
+        <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.github.io/declauded/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/05-pe.jpg" width="640" height="32" alt="" style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
       </table>
       </mj-raw></mj-column></mj-section>
     </mj-wrapper>
-    <mj-wrapper background-url="{{BASE}}/bg3e020a.png" background-repeat="repeat" background-color="#3e020a" padding="24px 20px 0 20px">
-      <mj-section background-url="{{BASE}}/bgffffff.png" background-repeat="repeat" background-color="#ffffff" padding="16px 12px" css-class="rodape">
+    <mj-wrapper background-url="{{BASE}}/bg3e020a.png" background-repeat="repeat" background-color="#3e020a" padding="8px 20px 0 20px" css-class="rodape">
+      <mj-section padding="0">
       <mj-column>
-        <mj-text align="center" color="#767676" font-size="15px" line-height="18px">Our mailing address is:<br />*|LIST:ADDRESSLINE|*</mj-text>
-        <mj-text align="center" color="#767676" font-size="15px" line-height="23px"><a href="https://dpshow.us7.list-manage.com/vcard?u=ac60e7b971c01a0e0e4b8af52&amp;id=493be9ad81" style="color:#767676;text-decoration:underline;">Add us to your address book</a></mj-text>
-        <mj-text align="center" color="#767676" font-size="15px" line-height="23px">Want to change how you receive these emails?</mj-text>
-        <mj-text align="center" color="#767676" font-size="15px" line-height="23px">You can <a href="*|UPDATE_PROFILE|*" style="color:#767676;text-decoration:underline;">update your preferences</a> or <a href="*|UNSUB|*" style="color:#767676;text-decoration:underline;">unsubscribe from this list</a>.</mj-text>
-        <mj-text align="center" color="#767676" font-size="15px" line-height="23px"><a href="*|ARCHIVE|*" style="color:#767676;text-decoration:underline;">View in Browser</a></mj-text>
+        <mj-image src="{{BASE}}/fio.png" width="560px" height="1px" alt="" padding="0 0 22px 0" />
+        <mj-text align="center" color="#a07c80" font-size="13px" line-height="20px" padding="0 0 10px 0">Our mailing address is:<br />*|LIST:ADDRESSLINE|*</mj-text>
+        <mj-text align="center" color="#a07c80" font-size="13px" line-height="20px" padding="0 0 10px 0">Want to change how you receive these emails?<br /><a href="*|UPDATE_PROFILE|*" style="color:#a07c80;text-decoration:underline;">Update your preferences</a> &nbsp;·&nbsp; <a href="*|UNSUB|*" style="color:#a07c80;text-decoration:underline;">Unsubscribe from this list</a></mj-text>
+        <mj-text align="center" color="#a07c80" font-size="13px" line-height="20px" padding="0"><a href="https://dpshow.us7.list-manage.com/vcard?u=ac60e7b971c01a0e0e4b8af52&amp;id=493be9ad81" style="color:#a07c80;text-decoration:underline;">Add us to your address book</a> &nbsp;·&nbsp; <a href="*|ARCHIVE|*" style="color:#a07c80;text-decoration:underline;">View in browser</a></mj-text>
       </mj-column>
       </mj-section>
     </mj-wrapper>
     <mj-wrapper background-url="{{BASE}}/bg3e020a.png" background-repeat="repeat" background-color="#3e020a" padding="0">
-      <mj-section padding="0"><mj-column><mj-spacer height="24px" /></mj-column></mj-section>
+      <mj-section padding="0"><mj-column><mj-spacer height="36px" /></mj-column></mj-section>
     </mj-wrapper>
   </mj-body>
 </mjml>

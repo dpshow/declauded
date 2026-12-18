@@ -44,7 +44,7 @@ tracks the sign's corners frame by frame and lays a PNG onto a blank sign.
 
 ## O e-mail (`email/`)
 
-Preview: https://dpshow.github.io/declauded/email/ — a arte do post em fatias, com a trupe animada em GIF e o botão para a música.
+Preview: https://dpshow.github.io/declauded/email/ — logo no topo, a arte do post em fatias, a trupe animada em GIF e o botão vermelho (o do player) para a música. Claro e escuro lado a lado: https://dpshow.github.io/declauded/email/modos.html
 
 ```bash
 python3 email/_tools/fatias.py                      # corta Post Christmas.jpg e desenha o botão
