@@ -1,308 +1,304 @@
 1
-00:00:02,670 --> 00:00:02,670
-[Intro – sleigh bells, footsteps, Santa clearing his throat]
+00:00:07,499 --> 00:00:07,499
+[Intro – sleigh bells, Santa clearing his throat]
 
 2
-00:00:02,670 --> 00:00:08,777
+00:00:07,499 --> 00:00:10,105
 Santa: All I said was… deck the halls.
 
 3
-00:00:08,777 --> 00:00:10,461
+00:00:10,105 --> 00:00:12,138
 Elf: We did, sir.
 
 4
-00:00:10,461 --> 00:00:19,576
+00:00:12,138 --> 00:00:17,570
 Santa: Then why am I looking at a PowerPoint?
 
 5
-00:00:19,576 --> 00:00:19,576
+00:00:17,570 --> 00:00:17,570
 [Beat drops]
 
 6
-00:00:19,576 --> 00:00:19,576
-[Verse 1]
+00:00:17,570 --> 00:00:17,623
+Verse 1
 
 7
-00:00:19,576 --> 00:00:22,801
+00:00:17,623 --> 00:00:20,723
 ’Twas the night before Christmas, the deadline was tight,
 
 8
-00:00:22,801 --> 00:00:26,304
+00:00:20,723 --> 00:00:24,414
 So we gave AI a go to get everything right.
 
 9
-00:00:26,304 --> 00:00:29,646
+00:00:24,414 --> 00:00:27,556
 We prompted, we prayed, we crossed all our toes,
 
 10
-00:00:29,646 --> 00:00:33,191
+00:00:27,556 --> 00:00:32,470
 And Rudolph came back with a Bluetooth nose.
 
 11
-00:00:33,191 --> 00:00:36,415
-The elves had six fingers, the North Pole was pink,
+00:00:32,470 --> 00:00:32,470
+[Robotic voice: “Your device is ready to pair.”]
 
 12
-00:00:36,415 --> 00:00:39,444
-The gingerbread man had a LinkedIn link.
+00:00:32,470 --> 00:00:37,648
+The elves had six fingers, the North Pole was pink,
 
 13
-00:00:39,444 --> 00:00:42,724
-The stockings were hung, the graphics were bold,
+00:00:37,648 --> 00:00:40,843
+The gingerbread man had a LinkedIn link.
 
 14
-00:00:42,724 --> 00:00:46,063
-And Christmas was suddenly purple and gold.
+00:00:40,843 --> 00:00:44,021
+The stockings were hung, the graphics were bold,
 
 15
-00:00:46,063 --> 00:00:46,063
-[Pre-Chorus]
+00:00:44,021 --> 00:00:47,471
+And Christmas was suddenly purple and gold.
 
 16
-00:00:46,063 --> 00:00:49,544
-We asked for a little more holiday cheer…
+00:00:47,471 --> 00:00:47,512
+Pre-Chorus
 
 17
-00:00:49,544 --> 00:00:56,199
-It gave us a roadmap for next fiscal year!
+00:00:47,512 --> 00:00:50,781
+We asked for a little more holiday cheer…
 
 18
-00:00:56,199 --> 00:00:56,199
-[Chorus – BIG, stomping, entire crew]
+00:00:50,781 --> 00:00:54,238
+It gave us a roadmap for next fiscal year!
 
 19
-00:00:56,199 --> 00:00:58,542
-Ho! Ho! What the Claude?!
+00:00:54,238 --> 00:00:54,615
+Chorus
 
 20
-00:00:58,542 --> 00:01:02,740
-Who put Santa on a vision board?
-
-21
-00:01:02,740 --> 00:01:05,091
-Hey! Hey! What the sleigh?!
-
-22
-00:01:05,091 --> 00:01:07,926
-We’ve got a billion gifts to give away!
-
-23
-00:01:07,926 --> 00:01:11,190
-Less blah, blah, blah, more ho, ho, ho!
-
-24
-00:01:11,190 --> 00:01:14,519
-Less AI, more mistletoe!
-
-25
-00:01:14,519 --> 00:01:17,911
-When the whole North Pole goes off the rails,
-
-26
-00:01:17,911 --> 00:01:23,493
-Call the dog, the pony and the team that NEVER fails!
-
-27
-00:01:23,493 --> 00:01:23,493
-[Verse 2]
-
-28
-00:01:23,493 --> 00:01:26,782
-We said, “Deck the halls,” and wouldn’t you know,
-
-29
-00:01:26,782 --> 00:01:30,059
-We got ninety slides and a video.
-
-30
-00:01:30,059 --> 00:01:33,489
-With boxes and arrows and eyebrows galore,
-
-31
-00:01:33,489 --> 00:01:36,669
-And a chart about charts on slide sixty-four.
-
-32
-00:01:36,669 --> 00:01:40,260
-We asked for a star for the top of the tree,
-
-33
-00:01:40,260 --> 00:01:43,093
-It gave us a five-star review for free.
-
-34
-00:01:43,093 --> 00:01:46,823
-We said, “Make it magical, make it POP!”
-
-35
-00:01:46,823 --> 00:01:49,711
-It redesigned Christmas and opened a shop.
-
-36
-00:01:49,711 --> 00:01:49,711
-[Pre-Chorus]
-
-37
-00:01:49,711 --> 00:01:53,129
-Then Santa cried out with a tear in his eye,
-
-38
-00:01:53,129 --> 00:01:58,408
-“Can somebody PLEASE unsubscribe me from AI?”
-
-39
-00:01:58,408 --> 00:01:58,408
-[Chorus]
-
-40
-00:01:58,408 --> 00:02:00,701
+00:00:54,615 --> 00:00:56,580
 Ho! Ho! What the Claude?!
 
-41
-00:02:00,701 --> 00:02:04,879
-Who put Santa on a vision board?
+21
+00:00:56,580 --> 00:01:00,787
+Artificial intelligence? My God!
 
-42
-00:02:04,879 --> 00:02:07,262
+22
+00:01:00,787 --> 00:01:03,118
 Hey! Hey! What the sleigh?!
 
-43
-00:02:07,262 --> 00:02:10,076
+23
+00:01:03,118 --> 00:01:06,821
 We’ve got a billion gifts to give away!
 
-44
-00:02:10,076 --> 00:02:13,344
+24
+00:01:06,821 --> 00:01:10,079
 Less blah, blah, blah, more ho, ho, ho!
 
-45
-00:02:13,344 --> 00:02:16,613
+25
+00:01:10,079 --> 00:01:13,330
 Less AI, more mistletoe!
 
-46
-00:02:16,613 --> 00:02:20,870
+26
+00:01:13,330 --> 00:01:15,860
 Somebody get me the folks I know…
 
-47
-00:02:20,870 --> 00:02:24,829
+27
+00:01:15,860 --> 00:01:19,951
 THE DOG AND PONY SHOW!
 
+28
+00:01:19,951 --> 00:01:19,980
+Verse 2
+
+29
+00:01:19,980 --> 00:01:23,289
+We said, “Deck the halls,” and wouldn’t you know,
+
+30
+00:01:23,289 --> 00:01:26,893
+We got ninety slides and a video.
+
+31
+00:01:26,893 --> 00:01:30,005
+With boxes and arrows and eyebrows galore,
+
+32
+00:01:30,005 --> 00:01:33,554
+And a chart about charts on slide sixty-four.
+
+33
+00:01:33,554 --> 00:01:36,372
+We asked for a star for the top of the tree,
+
+34
+00:01:36,372 --> 00:01:39,667
+It said, “Great question! Here are twenty-three.”
+
+35
+00:01:39,667 --> 00:01:43,071
+We made one mistake when we said, “Make it POP!”
+
+36
+00:01:43,071 --> 00:01:45,851
+Now we’re knee-deep in Christmas-flavored AI slop.
+
+37
+00:01:45,851 --> 00:01:46,634
+Pre-Chorus
+
+38
+00:01:46,634 --> 00:01:49,509
+Then Santa cried out with a tear in his eye,
+
+39
+00:01:49,509 --> 00:01:52,400
+“Can somebody PLEASE unsubscribe me from AI?”
+
+40
+00:01:52,400 --> 00:01:53,437
+Chorus
+
+41
+00:01:53,437 --> 00:01:55,736
+Ho! Ho! What the Claude?!
+
+42
+00:01:55,736 --> 00:01:59,973
+Artificial intelligence? My God!
+
+43
+00:01:59,973 --> 00:02:02,252
+Hey! Hey! What the sleigh?!
+
+44
+00:02:02,252 --> 00:02:05,939
+We’ve got a billion gifts to give away!
+
+45
+00:02:05,939 --> 00:02:09,217
+Less blah, blah, blah, more ho, ho, ho!
+
+46
+00:02:09,217 --> 00:02:12,438
+Less AI, more mistletoe!
+
+47
+00:02:12,438 --> 00:02:14,979
+Somebody get me the folks I know…
+
 48
-00:02:24,829 --> 00:02:24,829
-[Bridge – music drops, theatrical call and response]
+00:02:14,979 --> 00:02:17,737
+THE DOG AND PONY SHOW!
 
 49
-00:02:24,829 --> 00:02:26,800
+00:02:17,737 --> 00:02:19,500
 Santa: Can you make it bigger?
 
 50
-00:02:26,800 --> 00:02:28,042
+00:02:19,500 --> 00:02:20,144
 Crew: YES!
 
 51
-00:02:28,042 --> 00:02:30,086
-Santa: Can you make it brighter?
+00:02:20,144 --> 00:02:21,582
+Santa: Can you make it bright?
 
 52
-00:02:30,086 --> 00:02:30,914
+00:02:21,582 --> 00:02:22,545
 Crew: YES!
 
 53
-00:02:30,914 --> 00:02:34,329
-Santa: Can you make my belly just a little bit tighter?
+00:02:22,545 --> 00:02:25,178
+Santa: Can you take about thirty pounds off me tonight?
 
 54
-00:02:34,329 --> 00:02:35,431
+00:02:25,178 --> 00:02:25,838
 Crew: YES!
 
 55
-00:02:35,431 --> 00:02:40,650
-Santa: Can I get sixteen sizes by a quarter to two?
+00:02:25,838 --> 00:02:28,897
+Santa: Can I get sixteen sizes by a quarter to three?
 
 56
-00:02:40,650 --> 00:02:46,831
-Crew: That's a rush fee, too!
+00:02:28,897 --> 00:02:31,898
+Crew: HO! HO! HO! THAT'S A RUSH FEE!
 
 57
-00:02:46,831 --> 00:02:46,831
+00:02:31,898 --> 00:02:31,898
 [Drum fill, bells explode]
 
 58
-00:02:46,831 --> 00:02:46,831
-[Final verse]
+00:02:31,898 --> 00:02:32,610
+Final verse
 
 59
-00:02:46,831 --> 00:02:50,131
+00:02:32,610 --> 00:02:35,914
 We fixed all the fingers, we straightened the sleigh,
 
 60
-00:02:50,131 --> 00:02:53,757
+00:02:35,914 --> 00:02:39,163
 We DeClauded Christmas and saved the day.
 
 61
-00:02:53,757 --> 00:02:57,021
+00:02:39,163 --> 00:02:42,424
 A little new magic, some tried-and-true tricks,
 
 62
-00:02:57,021 --> 00:03:00,522
+00:02:42,424 --> 00:02:45,971
 And thirty years knowing what needs to be fixed.
 
 63
-00:03:00,522 --> 00:03:00,522
-[Final chorus – key change, full holiday spectacular]
-
-64
-00:03:00,522 --> 00:03:03,186
+00:02:45,971 --> 00:02:47,547
 Ho! Ho! Here we go!
 
-65
-00:03:03,186 --> 00:03:07,009
+64
+00:02:47,547 --> 00:02:49,171
 Cue the lights and let it snow!
 
-66
-00:03:07,009 --> 00:03:09,679
+65
+00:02:49,171 --> 00:02:50,757
 Hey! Hey! Clear the way!
 
-67
-00:03:09,679 --> 00:03:13,088
+66
+00:02:50,757 --> 00:02:52,267
 The human race has saved the day!
 
-68
-00:03:13,088 --> 00:03:16,257
+67
+00:02:52,267 --> 00:02:55,199
 New tricks, new tools, the same old crew,
 
-69
-00:03:16,257 --> 00:03:19,833
+68
+00:02:55,199 --> 00:02:58,468
 And every little bit of it inspired by YOU!
 
-70
-00:03:19,833 --> 00:03:23,388
+69
+00:02:58,468 --> 00:03:05,668
 So raise your glass and steal the show,
 
-71
-00:03:23,388 --> 00:03:26,290
+70
+00:03:05,668 --> 00:03:09,307
 Merry Christmas from…
 
-72
-00:03:26,290 --> 00:03:27,839
+71
+00:03:09,307 --> 00:03:10,967
 THE DOG!
 
-73
-00:03:27,839 --> 00:03:31,112
+72
+00:03:10,967 --> 00:03:12,645
 THE PONY!
 
-74
-00:03:31,112 --> 00:03:33,443
+73
+00:03:12,645 --> 00:03:15,621
 THE DOG AND PONY SHOW!
 
-75
-00:03:33,443 --> 00:03:33,443
+74
+00:03:15,621 --> 00:03:15,621
 [Big orchestral finish. One lonely sleigh bell.]
 
-76
-00:03:33,443 --> 00:03:41,574
+75
+00:03:15,621 --> 00:03:25,449
 Santa, quietly: I just have one tiny change.
 
-77
-00:03:41,574 --> 00:03:48,666
+76
+00:03:25,449 --> 00:03:33,266
 Entire crew: OH, FOR CLAUDE'S SAKE!
 

@@ -36,23 +36,49 @@ def norm(w):
     return re.sub(r"[^a-z0-9]", "", w.lower().replace("’", "'"))
 
 
+# Titulos de secao que a Suno as vezes escreve SEM colchete (versao 2 da
+# musica, 18/12): uma linha que e so o nome da secao nao e letra.
+NUAS = {"Verse 1", "Pre-Chorus", "Chorus", "Verse 2", "Final verse",
+        "Bridge", "Final chorus"}
+# Secoes que a versao 2 deixou sem titulo: abrem na linha indicada.
+ABRE = {"Can you make it bigger?": "Bridge", "Ho! Ho! Here we go!": "Final chorus"}
+# Rubrica que na verdade e FALADA na musica: vira linha, com quem fala.
+FALADA = re.compile(r"^\[Robotic voice:\s*[“\"](.*?)[”\"]\]$")
+
 blocos = open(SRT, encoding="utf-8").read().strip().split("\n\n")
 linhas, sec = [], ""
 for b in blocos:
     p = b.split("\n")
     a, z = [ts(x.strip()) for x in p[1].split("-->")]
     txt = " ".join(p[2:]).strip().replace("’", "'")
+    f = FALADA.match(txt)
+    if f:
+        # sem duracao no srt: a janela vai do comeco da linha anterior ao
+        # comeco da seguinte, e o whisper diz onde ela cai de fato
+        linhas.append({"s": a, "e": a, "sec": "", "who": "Robot", "txt": f.group(1),
+                       "solta": True})
+        continue
     if txt.startswith("["):
         nome = re.split(r"\s+–\s+|[.,]", txt.strip("[]"))[0].strip()
         if nome in SECOES:
             sec = SECOES[nome]
         continue
+    if txt in NUAS:
+        sec = SECOES[{"Pre-Chorus": "Pre-Chorus"}.get(txt, txt)] if txt in SECOES else txt
+        continue
     quem = ""
     m = QUEM.match(txt)
     if m:
         quem, txt = m.group(1), txt[m.end():]
+    sec = sec or ABRE.get(txt, "")
     linhas.append({"s": a, "e": z, "sec": sec, "who": quem, "txt": txt})
     sec = ""
+
+# a janela das falas soltas
+for i, l in enumerate(linhas):
+    if l.get("solta"):
+        l["s"] = linhas[i - 1]["s"] if i else 0
+        l["e"] = linhas[i + 1]["s"] if i + 1 < len(linhas) else l["e"] + 5
 
 # ---- casar palavras ------------------------------------------------------
 whi = json.load(open(WHI))["words"]
@@ -113,6 +139,8 @@ for l in linhas:
             k = ka + 1 + v
             ws[k][1] = [ta + passo * v, ta + passo * (v + 1)]
     l["w"] = [[w, round(t[0], 2), round(t[1], 2)] for w, t in ws]
+    if l.pop("solta", False):
+        l["s"], l["e"] = l["w"][0][1], l["w"][-1][2]
     l["s"], l["e"] = round(l["s"], 2), round(l["e"], 2)
     del l["txt"]
 
