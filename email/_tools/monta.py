@@ -1,0 +1,174 @@
+"""Monta o e-mail de Natal: natal.mjml -> natal.html (preview) e
+mailchimp.html (para colar no template "Code your own" do Mailchimp).
+
+Uso: python3 email/_tools/monta.py [--mailchimp]
+
+Mesmo molde do e-mail de Thanksgiving (dp-thanksgiving/build2-mjml.py):
+- a arte e uma coluna de 640 que encolhe inteira, nunca empilha;
+- cada fatia tem atras dela um LADRILHO de imagem da cor da arte, que tapa o
+  fio de 1 px entre fatias no celular. Cor declarada o Gmail inverte no tema
+  escuro; imagem ele nao toca;
+- o rodape e o unico texto vivo (o Mailchimp exige endereco e descadastro),
+  numa caixa branca de ladrilho, com texto #767676: perto de 50% de luminancia,
+  que e o ponto fixo da inversao do Gmail.
+
+O preview e servido em dpshow.github.io/declauded/email/, entao {{BASE}} vira
+"img" com carimbo ?v=. Para o Mailchimp, as imagens precisam estar no Content
+Studio: o mapa nome->URL fica em email/mailchimp/content-studio.json.
+"""
+import hashlib, json, os, re, subprocess, sys
+from PIL import Image
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+IMG = os.path.join(ROOT, "img")
+MJML_BIN = "/Users/felipeprecoma/Felipe Claude/dp-thanksgiving/node_modules/.bin/mjml"
+
+LARG = 640
+SONG = "https://dpshow.github.io/declauded/"
+SITE = "https://dpshow.com/"
+VCARD = ("https://dpshow.us7.list-manage.com/vcard"
+         "?u=ac60e7b971c01a0e0e4b8af52&amp;id=493be9ad81")
+ASSUNTO = "What the Claude?! A holiday song from the troupe"
+PREVIA = "We DeClauded Christmas. Press play, sing along, and happy holidays from Dog & Pony."
+
+FUNDO = "#3e020a"        # = borda.FUNDO        # borda da arte: o que fica em volta da coluna
+MIOLO = "#4a0410"        # o meio da arte: o que fica atras das fatias
+
+FATIAS = [
+    # arquivo, altura na arte de 1080, link, alt
+    ("01-topo.jpg", 243, SONG, "From our circus to yours."),
+    ("02-trupe.gif", 783, SONG, "The Dog & Pony troupe waving a THANK YOU! sign"),
+    ("03-holidays.jpg", 189, SONG, "Happy holidays!"),
+    ("04-ouvir.png", 216, SONG, "Listen to our holiday song: What the Claude?!"),
+    ("05-logo.jpg", 225, SITE, "Dog & Pony"),
+]
+
+
+def ladrilho(cor, nome):
+    p = os.path.join(IMG, nome)
+    rgb = tuple(int(cor[i:i + 2], 16) for i in (1, 3, 5))
+    Image.new("RGB", (8, 8), rgb).save(p, optimize=True)
+    return nome
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def tabela():
+    tile = ladrilho(MIOLO, "bg" + MIOLO[1:] + ".png")
+    TD = ("padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;"
+          "background-color:%s;background-image:url('{{BASE}}/%s');background-repeat:repeat;"
+          % (MIOLO, tile))
+    linhas = []
+    for arq, h1080, href, alt in FATIAS:
+        h = round(h1080 * LARG / 1080)
+        im = ('<img src="{{BASE}}/%s" width="%d" height="%d" alt="%s" '
+              'style="display:block;width:100%%;height:auto;border:0;outline:none;'
+              'text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;'
+              'font-family:Arial,sans-serif;font-size:16px;line-height:20px;" />'
+              % (arq, LARG, h, esc(alt)))
+        im = '<a href="%s" target="_blank" style="text-decoration:none;">%s</a>' % (href, im)
+        linhas.append('        <tr><td bgcolor="%s" background="{{BASE}}/%s" style="%s">%s</td></tr>'
+                      % (MIOLO, tile, TD, im))
+    return ('      <table role="presentation" align="center" border="0" cellpadding="0" '
+            'cellspacing="0" width="%d" style="width:100%%;max-width:%dpx;'
+            'border-collapse:collapse;margin:0 auto;">\n%s\n      </table>'
+            % (LARG, LARG, "\n".join(linhas)))
+
+
+def main():
+    fora = ladrilho(FUNDO, "bg" + FUNDO[1:] + ".png")
+    branco = ladrilho("#ffffff", "bgffffff.png")
+    T = 'align="center" color="#767676" font-size="15px"'
+    A = 'style="color:#767676;text-decoration:underline;"'
+    rodape = f'''    <mj-wrapper background-url="{{{{BASE}}}}/{fora}" background-repeat="repeat" background-color="{FUNDO}" padding="24px 20px 0 20px">
+      <mj-section background-url="{{{{BASE}}}}/{branco}" background-repeat="repeat" background-color="#ffffff" padding="16px 12px" css-class="rodape">
+      <mj-column>
+        <mj-text {T} line-height="18px">Our mailing address is:<br />*|LIST:ADDRESSLINE|*</mj-text>
+        <mj-text {T} line-height="23px"><a href="{VCARD}" {A}>Add us to your address book</a></mj-text>
+        <mj-text {T} line-height="23px">Want to change how you receive these emails?</mj-text>
+        <mj-text {T} line-height="23px">You can <a href="*|UPDATE_PROFILE|*" {A}>update your preferences</a> or <a href="*|UNSUB|*" {A}>unsubscribe from this list</a>.</mj-text>
+        <mj-text {T} line-height="23px"><a href="*|ARCHIVE|*" {A}>View in Browser</a></mj-text>
+      </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-wrapper background-url="{{{{BASE}}}}/{fora}" background-repeat="repeat" background-color="{FUNDO}" padding="0">
+      <mj-section padding="0"><mj-column><mj-spacer height="24px" /></mj-column></mj-section>
+    </mj-wrapper>'''
+
+    mjml = f'''<mjml>
+  <mj-head>
+    <mj-title>{esc(ASSUNTO)}</mj-title>
+    <mj-preview>{esc(PREVIA)}</mj-preview>
+    <mj-breakpoint width="20px" />
+    <mj-attributes>
+      <mj-all font-family="Onest, Arial, sans-serif" />
+      <mj-section padding="0" background-color="transparent" />
+      <mj-column padding="0" />
+      <mj-text padding="0" />
+    </mj-attributes>
+    <mj-style>
+      body {{ background-color:{FUNDO}; }}
+      img {{ -ms-interpolation-mode:bicubic; }}
+      .rodape a {{ color:#767676; }}
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="{FUNDO}" width="{LARG}px">
+    <mj-raw>
+      <div style="display:none;font-size:1px;color:{FUNDO};line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">&nbsp;</div>
+    </mj-raw>
+    <mj-wrapper background-url="{{{{BASE}}}}/{fora}" background-repeat="repeat" background-color="{FUNDO}" padding="0">
+      <mj-section padding="0"><mj-column><mj-raw>
+{tabela()}
+      </mj-raw></mj-column></mj-section>
+    </mj-wrapper>
+{rodape}
+  </mj-body>
+</mjml>
+'''
+    fonte = os.path.join(ROOT, "natal.mjml")
+    open(fonte, "w").write(mjml)
+    saida = os.path.join(ROOT, "natal.html")
+    r = subprocess.run([MJML_BIN, fonte, "-o", saida], capture_output=True, text=True)
+    if r.returncode or not os.path.exists(saida):
+        print(r.stdout, r.stderr); sys.exit("mjml falhou")
+    t = open(saida).read()
+
+    # preview: {{BASE}} -> img/<arq>?v=<md5>, para o cache de 10 min do Pages
+    def carimbo(m):
+        n = m.group(1)
+        v = hashlib.md5(open(os.path.join(IMG, n), "rb").read()).hexdigest()[:8]
+        return "img/%s?v=%s" % (n, v)
+    prev = re.sub(r"\{\{BASE\}\}/([A-Za-z0-9_.-]+)", carimbo, t)
+    assert "{{BASE}}" not in prev
+    open(os.path.join(ROOT, "index.html"), "w").write(prev)
+    usadas = sorted(set(re.findall(r"\{\{BASE\}\}/([A-Za-z0-9_.-]+)", t)))
+    kb = sum(os.path.getsize(os.path.join(IMG, n)) for n in usadas) / 1024
+    print("index.html %.1f KB  ·  %d imagens (%.0f KB)" % (len(prev) / 1024, len(usadas), kb))
+    for n in sorted(os.listdir(IMG)):
+        if n not in usadas:
+            print("sobrando em img/:", n)
+
+    if "--mailchimp" in sys.argv:
+        mp = os.path.join(ROOT, "mailchimp", "content-studio.json")
+        if not os.path.exists(mp):
+            os.makedirs(os.path.dirname(mp), exist_ok=True)
+            json.dump({n: "" for n in usadas}, open(mp, "w"), indent=2)
+            sys.exit("criei %s: suba as imagens no Content Studio e preencha as URLs" % mp)
+        mapa = json.load(open(mp))
+        falta = [n for n in usadas if not mapa.get(n)]
+        assert not falta, "sem URL do Content Studio para: %s" % falta
+        mc = re.sub(r"\{\{BASE\}\}/([A-Za-z0-9_.-]+)", lambda m: mapa[m.group(1)], t)
+        mc = re.sub(r"@import url\(https://fonts\.googleapis\.com[^)]*\);\n?", "", mc)
+        pre = "*|MC_PREVIEW_TEXT|*" + "&#847;&zwnj;&nbsp;" * 110
+        mc, n = re.subn(r'(<div style="display:none;font-size:1px;color:%s;[^"]*">)[^<]*(</div>)' % FUNDO,
+                        lambda m: m.group(1) + pre + m.group(2), mc, count=1)
+        assert n == 1
+        assert "*|UNSUB|*" in mc and "*|LIST:ADDRESSLINE|*" in mc
+        open(os.path.join(ROOT, "mailchimp", "mailchimp.html"), "w").write(mc)
+        print("mailchimp.html %.1f KB (corte do Gmail: 102 KB)" % (len(mc) / 1024))
+
+
+if __name__ == "__main__":
+    main()

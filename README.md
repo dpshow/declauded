@@ -41,3 +41,18 @@ tracks the sign's corners frame by frame and lays a PNG onto a blank sign.
 - `troupe.mp4`, `troupe.webp`: the troupe behind the player (Post Christmas - Thank You Glow Loop.mp4, cropped to 1080×900 from y=200, no sound) and its first frame
 - `share.jpg`: the 1200×630 link preview
 - `fonts/`: Big Shoulders and Onest, SIL Open Font License 1.1
+
+## O e-mail (`email/`)
+
+Preview: https://dpshow.github.io/declauded/email/ — a arte do post em fatias, com a trupe animada em GIF e o botão para a música.
+
+```bash
+python3 email/_tools/fatias.py                      # corta Post Christmas.jpg e desenha o botão
+python3 email/_tools/gif.py "<Thank You Glow Loop.mp4>" email/img/02-trupe.gif 12 24 640 3
+python3 email/_tools/monta.py                       # natal.mjml -> index.html (preview)
+python3 email/_tools/monta.py --mailchimp           # depois de subir as imagens no Content Studio
+```
+
+- `gif.py` calibra a cor do vídeo pela arte (o vídeo decodifica mais escuro) e só redesenha o que se move: ~3 MB.
+- `borda.py` esfuma as laterais de toda fatia para a cor do fundo; sem isso a coluna vira uma caixa.
+- No Outlook de desktop o GIF fica parado no primeiro quadro, que funciona sozinho.
