@@ -91,9 +91,9 @@ import json
 ONDA = json.load(open(os.path.join(os.path.dirname(ROOT), "_src", "letra.json")))["onda"]
 RED_DARK = (190, 0, 30)
 S = 4
-CW, CH = 600, 132                     # a caixa, em unidades da arte de 1080
-PL = 88                               # o quadrado de play
-PAD = 22
+CW, CH = 500, 120                     # a caixa, em unidades da arte de 1080
+PL = 80                               # o quadrado de play
+PAD = 20
 cx0 = (1080 - CW) // 2 - 4
 cy0 = (ALT - CH) // 2 - 4
 
@@ -138,7 +138,7 @@ def onda(d):
                             fill=PAPEL + (82,))
 pinta(onda)
 # o texto por cima da onda
-f = ImageFont.truetype(FONTE, 36 * S)
+f = ImageFont.truetype(FONTE, 46 * S)
 txt = "HO! HO! HIT PLAY!"
 _d = ImageDraw.Draw(camada)
 tb = _d.textbbox((0, 0), txt, font=f)
