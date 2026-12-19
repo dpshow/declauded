@@ -123,7 +123,7 @@ k = PL * 0.46 / 24
 ox, oy = px0 + PL / 2 - 13.5 * k, py0 + PL / 2 - 12 * k
 pinta(lambda d: d.polygon([tuple(R(ox + 8 * k, oy + 5 * k)), tuple(R(ox + 19 * k, oy + 12 * k)),
                            tuple(R(ox + 8 * k, oy + 19 * k))], fill=RED + (255,)))
-# a onda, ocupando o resto da caixa, papel a 32% como na pagina
+# a onda, ocupando o resto da caixa, papel a 20%: mais apagada que na pagina para o texto ler (Felipe, 19/12)
 wx0, wx1 = px0 + PL + 24, cx0 + CW - PAD
 wy, wh = cy0 + CH / 2, CH - 30
 n = len(ONDA)
@@ -135,7 +135,7 @@ def onda(d):
         bh = max(3, wh * h / 100)
         x = wx0 + i * passo
         d.rounded_rectangle(R(x, wy - bh / 2, x + passo * 0.6, wy + bh / 2), radius=S,
-                            fill=PAPEL + (82,))
+                            fill=PAPEL + (50,))
 pinta(onda)
 # o texto por cima da onda
 f = ImageFont.truetype(FONTE, 46 * S)
