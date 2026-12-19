@@ -25,7 +25,7 @@ MJML_BIN = "/Users/felipeprecoma/Felipe Claude/dp-thanksgiving/node_modules/.bin
 
 LARG = 640
 SONG = "https://dpshow.github.io/declauded/"
-SITE = "https://dpshow.com/"
+SITE = "https://archive.dpshow.com/"  # logo do topo, igual ao globo (Felipe, 19/12)
 VCARD = ("https://dpshow.us7.list-manage.com/vcard"
          "?u=ac60e7b971c01a0e0e4b8af52&amp;id=493be9ad81")
 ASSUNTO = "What the Claude?! A holiday song from the troupe"
