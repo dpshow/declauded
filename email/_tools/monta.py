@@ -62,7 +62,7 @@ FATIAS = [
     ("01-topo.jpg", 189, SONG, "From our circus to yours."),
     ("02-trupe.gif", 783, SONG, "The Dog & Pony troupe waving a THANK YOU! sign"),
     ("03-holidays.jpg", 189, SONG, "Happy holidays!"),
-    ("04-ouvir.png", 216, SONG, "Listen to our holiday song: What the Claude?!"),
+    ("04-ouvir.png", 216, SONG, "Ho! Ho! Hit play! Listen to our holiday song, What the Claude?!"),
     ("05-pe.jpg", 54, SONG, ""),
 ]
 

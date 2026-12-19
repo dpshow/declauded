@@ -139,7 +139,7 @@ def onda(d):
 pinta(onda)
 # o texto por cima da onda
 f = ImageFont.truetype(FONTE, 36 * S)
-txt = "LISTEN TO OUR HOLIDAY SONG"
+txt = "HO! HO! HIT PLAY!"
 _d = ImageDraw.Draw(camada)
 tb = _d.textbbox((0, 0), txt, font=f)
 tw, th = tb[2] - tb[0], tb[3] - tb[1]
