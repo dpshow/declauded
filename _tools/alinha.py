@@ -16,15 +16,22 @@ WHI = "_src/whisper.json"
 WAV = "_src/voz16k.wav"
 OUT = "_src/letra.json"
 
-# Rotulos de secao: o que a Suno escreve entre colchetes, enxugado.
-# Efeito sonoro que nao abre secao fica de fora.
+# Versao 3 da musica (19/12): a Suno escreve cada rubrica numa linha propria,
+# com tempo, e toda linha de letra tem a sua janela. Uma rubrica entre
+# colchetes ou abre secao, ou diz quem fala a seguir, ou e efeito sonoro
+# (fica de fora). Quem fala vale ate a proxima rubrica.
 SECOES = {
-    "Intro": "Intro", "Verse 1": "Verse 1", "Pre-Chorus": "Pre-chorus",
+    "Spoken dialogue": "Intro", "Verse 1": "Verse 1", "Pre-Chorus": "Pre-chorus",
     "Chorus": "Chorus", "Verse 2": "Verse 2", "Bridge": "Bridge",
-    "Final verse": "Final verse", "Final chorus": "Final chorus",
-    "Big orchestral finish": "Encore",
+    "Final Chorus": "Final chorus", "Music stops abruptly": "Encore",
 }
-QUEM = re.compile(r"^(Santa, quietly|Entire crew|Santa|Elf|Crew):\s*")
+QUEM = {
+    "Santa": "Santa", "Elf": "Elf", "Crew": "Crew", "Entire crew": "Entire crew",
+    "Robotic voice": "Robot", "Santa, spoken quietly": "Santa, quietly",
+}
+# Linhas cantadas que a Suno pos depois de um [Crew]: sao verso, nao fala,
+# e abrem a secao dita aqui.
+CANTO = {"We fixed all the fingers and Rudolph's red nose,": "Final verse"}
 
 
 def ts(t):
@@ -36,49 +43,29 @@ def norm(w):
     return re.sub(r"[^a-z0-9]", "", w.lower().replace("’", "'"))
 
 
-# Titulos de secao que a Suno as vezes escreve SEM colchete (versao 2 da
-# musica, 18/12): uma linha que e so o nome da secao nao e letra.
-NUAS = {"Verse 1", "Pre-Chorus", "Chorus", "Verse 2", "Final verse",
-        "Bridge", "Final chorus"}
-# Secoes que a versao 2 deixou sem titulo: abrem na linha indicada.
-ABRE = {"Can you make it bigger?": "Bridge", "Ho! Ho! Here we go!": "Final chorus"}
-# Rubrica que na verdade e FALADA na musica: vira linha, com quem fala.
-FALADA = re.compile(r"^\[Robotic voice:\s*[“\"](.*?)[”\"]\]$")
-
 blocos = open(SRT, encoding="utf-8").read().strip().split("\n\n")
-linhas, sec = [], ""
+linhas, sec, quem = [], "", ""
 for b in blocos:
     p = b.split("\n")
     a, z = [ts(x.strip()) for x in p[1].split("-->")]
     txt = " ".join(p[2:]).strip().replace("’", "'")
-    f = FALADA.match(txt)
-    if f:
-        # sem duracao no srt: a janela vai do comeco da linha anterior ao
-        # comeco da seguinte, e o whisper diz onde ela cai de fato
-        linhas.append({"s": a, "e": a, "sec": "", "who": "Robot", "txt": f.group(1),
-                       "solta": True})
-        continue
     if txt.startswith("["):
-        nome = re.split(r"\s+–\s+|[.,]", txt.strip("[]"))[0].strip()
+        r = txt.strip("[]")
+        nome = re.split(r"\s+–\s+", r)[0].strip()
         if nome in SECOES:
-            sec = SECOES[nome]
+            sec, quem = SECOES[nome], ""
+        else:
+            # a chave mais longa que abre a rubrica ("Entire crew shouting");
+            # efeito sonoro ou "Verse 1 continued" zera quem fala
+            ks = [k for k in QUEM if r.startswith(k)]
+            quem = QUEM[max(ks, key=len)] if ks else ""
         continue
-    if txt in NUAS:
-        sec = SECOES[{"Pre-Chorus": "Pre-Chorus"}.get(txt, txt)] if txt in SECOES else txt
-        continue
-    quem = ""
-    m = QUEM.match(txt)
-    if m:
-        quem, txt = m.group(1), txt[m.end():]
-    sec = sec or ABRE.get(txt, "")
+    # a Suno escreve "Dee-Clauded" para cantar certo; na tela e DeClauded
+    txt = txt.replace("Dee-Clauded", "DeClauded")
+    if txt in CANTO:
+        sec, quem = CANTO[txt], ""
     linhas.append({"s": a, "e": z, "sec": sec, "who": quem, "txt": txt})
     sec = ""
-
-# a janela das falas soltas
-for i, l in enumerate(linhas):
-    if l.get("solta"):
-        l["s"] = linhas[i - 1]["s"] if i else 0
-        l["e"] = linhas[i + 1]["s"] if i + 1 < len(linhas) else l["e"] + 5
 
 # ---- casar palavras ------------------------------------------------------
 whi = json.load(open(WHI))["words"]
@@ -139,8 +126,6 @@ for l in linhas:
             k = ka + 1 + v
             ws[k][1] = [ta + passo * v, ta + passo * (v + 1)]
     l["w"] = [[w, round(t[0], 2), round(t[1], 2)] for w, t in ws]
-    if l.pop("solta", False):
-        l["s"], l["e"] = l["w"][0][1], l["w"][-1][2]
     l["s"], l["e"] = round(l["s"], 2), round(l["e"], 2)
     del l["txt"]
 
