@@ -34,11 +34,32 @@ sprite = trecho('<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"', 
 a = musica.index("/* ------------------------------------------------------------------ entrance")
 introjs = "<script>\n" + musica[a:musica.index("</script>", a)] + "</script>"
 
+# a neve: o script do molde da musica, e os limites do grave medidos como
+# no build.py (o audio e o mesmo da musica)
+a = musica.index("<script>\n/* ------------------------------------------------------------------- snow")
+neve = musica[a:musica.index("</script>", a)] + "</script>"
+import wave
+import numpy as np
+with wave.open("_src/voz16k.wav") as f:
+    sr = f.getframerate()
+    som = np.frombuffer(f.readframes(f.getnframes()), dtype=np.int16).astype(float) / 32768
+N = 86
+win = np.blackman(N)
+vals = []
+for i in range(0, len(som) - N, sr // 30):
+    X = np.abs(np.fft.rfft(som[i:i + N] * win)) / N
+    db = 20 * np.log10(np.maximum(X, 1e-12))
+    vals.append(np.clip((db + 100) / 70 * 255, 0, 255)[1:5].mean())
+low, top = np.percentile(vals, 30), np.percentile(vals, 98)
+
 dur = 229.58
 html = (molde
         .replace("__FONTES__", fontes)
         .replace("__INTROCSS__", introcss)
         .replace("__INTROJS__", introjs)
+        .replace("__NEVE__", neve)
+        .replace("__LOW__", f"{low:.0f}")
+        .replace("__SPAN__", f"{max(20, top - low):.0f}")
         .replace("__SPRITE__", sprite)
         .replace("__LETRA__", json.dumps(dados, ensure_ascii=False, separators=(",", ":")))
         .replace("__OFFSET__", f"{OFFSET:.2f}")
