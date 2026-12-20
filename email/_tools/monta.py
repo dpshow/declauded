@@ -24,7 +24,7 @@ IMG = os.path.join(ROOT, "img")
 MJML_BIN = "/Users/felipeprecoma/Felipe Claude/dp-thanksgiving/node_modules/.bin/mjml"
 
 LARG = 640
-SONG = "https://dpshow.github.io/declauded/"
+SONG = "https://dpshow.github.io/declauded/film/"  # o clipe, com a letra (Felipe, 20/12)
 SITE = "https://archive.dpshow.com/"  # logo do topo, igual ao globo (Felipe, 19/12)
 VCARD = ("https://dpshow.us7.list-manage.com/vcard"
          "?u=ac60e7b971c01a0e0e4b8af52&amp;id=493be9ad81")
@@ -62,7 +62,7 @@ FATIAS = [
     ("01-topo.jpg", 189, SONG, "From our circus to yours."),
     ("02-trupe.gif", 783, SONG, "The Dog & Pony troupe waving a THANK YOU! sign"),
     ("03-holidays.jpg", 189, SONG, "Happy holidays!"),
-    ("04-ouvir.png", 216, SONG, "Ho! Ho! Hit play! Listen to our holiday song, What the Claude?!"),
+    ("04-ouvir.png", 216, SONG, "Ho! Ho! Hit play! Watch our holiday film, What the Claude?!"),
     ("05-pe.jpg", 54, SONG, ""),
 ]
 
