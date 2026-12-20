@@ -456,11 +456,14 @@ sessionStorage.setItem('dp-intro','1');}catch(e){}</script>
   /* ---- the bass that pushes the snow ------------------------------------
      Same reading as the song page. The analyser is hooked up on the first
      play, inside the click, because an AudioContext needs a user gesture. */
-  let ana = null, buf = null, lvl = 0;
+  let ana = null, buf = null, lvl = 0, ctx = null;
   function connect() {
+    /* once the film runs through the AudioContext, a suspended context means
+       a silent film: wake it on every play */
+    if (ctx && ctx.state === 'suspended') ctx.resume();
     if (ana || !window.AudioContext) return;
     try {
-      const ctx = new AudioContext();
+      ctx = new AudioContext();
       const src = ctx.createMediaElementSource(video);
       ana = ctx.createAnalyser(); ana.fftSize = 256;
       ana.smoothingTimeConstant = 0.25;
