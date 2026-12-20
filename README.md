@@ -58,3 +58,14 @@ python3 email/_tools/monta.py --mailchimp           # depois de subir as imagens
 - `gif.py` calibra a cor do vídeo pela arte (o vídeo decodifica mais escuro) e só redesenha o que se move: ~3 MB.
 - `borda.py` aplaina a vinheta da arte nas laterais (o fundo cai exatamente no #3e020a na borda) e o `gif.py` funde as primeiras e últimas linhas do GIF na arte: sem isso a coluna aparecia como uma caixa mais clara.
 - No Outlook de desktop o GIF fica parado no primeiro quadro, que funciona sozinho.
+
+## The film page (`film/`)
+
+Live at https://dpshow.github.io/declauded/film/ — the music video (WTC_Main.mp4 from After Effects) in a card, with the same lyric lighting up underneath on the video's clock. Sister of film.dpshow.com (Thanksgiving).
+
+- Template `_tools/molde-filme.html`, built by `python3 _tools/build_filme.py`. Fonts, icons and the entrance come from the song page's template, so there is one copy of each.
+- The lyric is `_src/letra.json` shifted by 0.02 s: the video's soundtrack was cross-correlated with the song and sits that much later all the way through.
+- Web version of the video (88 MB, under GitHub's 100 MB file limit):
+  `ffmpeg -i WTC_Main.mp4 -c:v libx264 -preset slow -b:v 2900k -pass 1 -an -f null /dev/null`
+  then `ffmpeg -i WTC_Main.mp4 -c:v libx264 -preset slow -b:v 2900k -maxrate 6000k -bufsize 12000k -pass 2 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 160k -movflags +faststart -map_metadata -1 film/what-the-claude.mp4`
+- `poster.webp` and `share.jpg` are the frame at 2:30 (Santa and the ringmaster under the big top).
