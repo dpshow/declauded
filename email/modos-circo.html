@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Holiday email, option B · light and dark mode in Gmail</title>
+<style>
+@font-face{font-family:"Big Shoulders";src:url(../fonts/bigshoulders-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Onest";src:url(../fonts/onest-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#2b2b2b;color:#faf5eb;font:15px/1.5 Onest,Arial,sans-serif}
+header{max-width:1340px;margin:0 auto;padding:32px 20px 8px}
+h1{font:800 40px/1 "Big Shoulders",Impact,sans-serif;text-transform:uppercase;margin:0 0 10px;color:#e6f032}
+header p{margin:0;max-width:760px;color:#cfc8bd}
+.ctl{display:flex;gap:8px;margin:20px 0 0}
+.ctl button{font:700 17px/1 "Big Shoulders",Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;
+  background:transparent;color:#faf5eb;border:2px solid #faf5eb;padding:9px 16px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#e6001e;border-color:#e6001e}
+.par{display:flex;flex-wrap:wrap;justify-content:center;gap:28px;max-width:1340px;margin:0 auto;padding:24px 20px}
+.lado{flex:0 1 auto}
+.lado h2{font:800 24px/1 "Big Shoulders",Impact,sans-serif;text-transform:uppercase;margin:0 0 4px}
+.lado .sub{margin:0 0 12px;color:#cfc8bd;font-size:13px;max-width:640px}
+/* a moldura e a "janela" do Gmail: branca no claro, cinza-escura no escuro */
+.moldura{padding:14px;border-radius:14px}
+.claro .moldura{background:#ffffff}
+.escuro .moldura{background:#1f1f1f}
+iframe{display:block;border:0;width:640px;height:1200px;background:transparent}
+.cel iframe{width:375px}
+.regras{max-width:1340px;margin:0 auto;padding:8px 20px 48px}
+.regras h2{font:800 24px/1 "Big Shoulders",Impact,sans-serif;text-transform:uppercase;margin:16px 0 10px;color:#e6f032}
+.regras table{border-collapse:collapse;width:100%;max-width:1000px}
+.regras th,.regras td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid #4a4a4a}
+.regras th{font-weight:600;white-space:nowrap}
+.regras td{color:#cfc8bd}
+.regras ul{max-width:1000px;color:#cfc8bd;padding-left:18px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Light and dark mode in Gmail · option B</h1>
+  <p>On the left, the email as sent. On the right, a simulation of the worst case: the full color inversion the Gmail app on iPhone applies in dark mode. The simulation follows the same rule: every color declared in the HTML, text or background, has its lightness inverted, and no image is touched.</p>
+  <div class="ctl" role="group" aria-label="Width">
+    <button type="button" data-w="desk" aria-pressed="true">Desktop · 640</button>
+    <button type="button" data-w="cel" aria-pressed="false">Mobile · 375</button>
+  </div>
+</header>
+
+<div class="par" id="par">
+  <section class="lado claro">
+    <h2>Light mode</h2>
+    <p class="sub">Gmail on the web, on Android and on iPhone, all in light mode.</p>
+    <div class="moldura"><iframe src="circo.html" title="Email in light mode" data-modo="claro"></iframe></div>
+  </section>
+  <section class="lado escuro">
+    <h2>Dark mode · full inversion</h2>
+    <p class="sub">Gmail on iPhone in dark mode, simulated.</p>
+    <div class="moldura"><iframe src="circo.html" title="Email in dark mode, simulated" data-modo="escuro"></iframe></div>
+  </section>
+</div>
+
+<section class="regras">
+  <h2>The rules, and how the email handles each one</h2>
+  <table>
+    <tr><th>Gmail on the web</th><td>Leaves the email alone. Dark mode only darkens the interface around it. The email looks exactly like the one on the left.</td></tr>
+    <tr><th>Gmail on Android</th><td>Partial inversion: it darkens light backgrounds and lightens the dark text on them. This email declares no light background, so almost nothing changes.</td></tr>
+    <tr><th>Gmail on iPhone</th><td>Full inversion: it flips the lightness of every declared color, including backgrounds that are already dark. That is the case on the right.</td></tr>
+  </table>
+  <ul>
+    <li><strong>All of the artwork is images</strong>: the logo, the headlines, the animated big-top scene from the film and the red button. No version of Gmail repaints images, so the artwork looks identical in both modes.</li>
+    <li><strong>The burgundy background is a tiled image</strong>, not just a color. As a plain color, the iPhone would invert #3e020a into light pink.</li>
+    <li><strong>The footer</strong> is the only live text, because Mailchimp requires the mailing address and the unsubscribe link. Its color, #a07c80, sits near 50% lightness, the point inversion barely moves: in dark mode it turns into a close neighbor and stays readable on the burgundy.</li>
+    <li><strong>Outlook for desktop</strong> is not Google, but worth knowing: it shows only the first frame of the GIF, and that frame works on its own.</li>
+  </ul>
+</section>
+
+<script>
+// Inversao total, como o Gmail no iPhone: L do HSL vira 1 - L em toda cor
+// declarada. Fundo com imagem fica como esta (a imagem cobre a cor).
+function rgba(s){const m=s.match(/[\d.]+/g);return m?m.map(Number):null}
+function inverte(s){
+  const c=rgba(s); if(!c) return null;
+  const a=c.length>3?c[3]:1; if(a===0) return null;
+  let [r,g,b]=c.slice(0,3).map(v=>v/255);
+  const mx=Math.max(r,g,b), mn=Math.min(r,g,b); let h=0,sat=0,l=(mx+mn)/2;
+  if(mx!==mn){const d=mx-mn; sat=l>.5?d/(2-mx-mn):d/(mx+mn);
+    h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4; h/=6}
+  l=1-l;
+  const f=(p,q,t)=>{if(t<0)t+=1;if(t>1)t-=1;return t<1/6?p+(q-p)*6*t:t<1/2?q:t<2/3?p+(q-p)*(2/3-t)*6:p};
+  let R,G,B; if(sat===0){R=G=B=l}else{const q=l<.5?l*(1+sat):l+sat-l*sat,p=2*l-q;R=f(p,q,h+1/3);G=f(p,q,h);B=f(p,q,h-1/3)}
+  return `rgba(${Math.round(R*255)},${Math.round(G*255)},${Math.round(B*255)},${a})`;
+}
+function escurece(doc){
+  const els=[...doc.querySelectorAll('*')];
+  const plano=els.map(el=>{const cs=getComputedStyle(el);
+    return [el, inverte(cs.color), cs.backgroundImage==='none'?inverte(cs.backgroundColor):null]});
+  for(const [el,c,bg] of plano){
+    if(c) el.style.setProperty('color',c,'important');
+    if(bg) el.style.setProperty('background-color',bg,'important');
+  }
+}
+function ajusta(f){const d=f.contentDocument; if(d) f.style.height=d.documentElement.scrollHeight+'px'}
+document.querySelectorAll('iframe').forEach(f=>f.addEventListener('load',()=>{
+  if(f.dataset.modo==='escuro') escurece(f.contentDocument);
+  ajusta(f); setTimeout(()=>ajusta(f),400);
+}));
+document.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-w]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.getElementById('par').classList.toggle('cel',b.dataset.w==='cel');
+  document.querySelectorAll('iframe').forEach(f=>setTimeout(()=>ajusta(f),50));
+}));
+</script>
+</body>
+</html>
