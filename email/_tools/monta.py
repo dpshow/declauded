@@ -73,9 +73,11 @@ FATIAS = [
 # opcao B: a cena do circo do filme no lugar da trupe da arte
 CIRCO = "--circo" in sys.argv
 if CIRCO:
-    FATIAS[2] = ("02b-circo.gif", 729, SONG,
+    FATIAS[2] = ("02b-circo.gif", 837, SONG,
                  "Santa, the ringmaster and the Dog & Pony troupe under the big top. Press play to watch the film.")
 SUF = "-circo" if CIRCO else ""
+# o fio acima do rodape: na opcao B, uma listra de bengala doce (Felipe, 21/12)
+FIO, FIO_H = ("fio-bengala.png", 5) if CIRCO else ("fio.png", 1)
 
 
 def ladrilho(cor, nome):
@@ -138,7 +140,7 @@ def main():
       <mj-section padding="0">
       <mj-column>
         <mj-raw>{redes()}</mj-raw>
-        <mj-image src="{{{{BASE}}}}/fio.png" width="560px" height="1px" alt="" padding="28px 0 22px 0" />
+        <mj-image src="{{{{BASE}}}}/{FIO}" width="560px" height="{FIO_H}px" alt="" padding="28px 0 22px 0" />
         <mj-text {P} padding="0 0 10px 0">Our mailing address is:<br />{ENDERECO}</mj-text>
         <mj-text {P} padding="0 0 10px 0">Want to change how you receive these emails?<br /><a href="*|UPDATE_PROFILE|*" {A}>Update your preferences</a> &nbsp;·&nbsp; <a href="*|UNSUB|*" {A}>Unsubscribe from this list</a></mj-text>
         <mj-text {P} padding="0"><a href="{VCARD}" {A}>Add us to your address book</a><br /><a href="*|ARCHIVE|*" {A}>View in browser</a></mj-text>
@@ -213,7 +215,7 @@ def main():
     kb = sum(os.path.getsize(os.path.join(IMG, n)) for n in usadas) / 1024
     print("index.html %.1f KB  ·  %d imagens (%.0f KB)" % (len(prev) / 1024, len(usadas), kb))
     for n in sorted(os.listdir(IMG)):
-        if n not in usadas and n not in ("02-trupe.gif", "02b-circo.gif"):
+        if n not in usadas and n not in ("02-trupe.gif", "02b-circo.gif", "fio.png", "fio-bengala.png"):
             print("sobrando em img/:", n)
 
     if "--mailchimp" in sys.argv:

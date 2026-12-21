@@ -7,7 +7,7 @@ a trupe, confete caindo (2:27.5 a 2:31.7 do WTC_Main; o mesmo quadro de
 2:30 e o poster da pagina do filme). Laco de 3 s: os ultimos 0.5 s se
 fundem no comeco, e o confete nao pula.
 
-Montagem, em 640 x 432 (432 = 729 na arte de 1080):
+Montagem, em 640 x 496 (496 = 837 na arte de 1080):
 - fundo: degrade entre a ultima linha de 01-topo e a primeira de
   03-holidays, para as costuras com as fatias vizinhas sumirem;
 - moldura de bengala doce (listras vermelho/papel a 45 graus), como o
@@ -26,16 +26,28 @@ IMG = os.path.join(ROOT, "img")
 VIDEO = os.path.join(os.path.dirname(ROOT), "film", "what-the-claude.mp4")
 OUT = os.path.join(IMG, "02b-circo.gif")
 
-# 10 fps e qualidade 70: 2.4 MB, mais leve que o GIF da opcao A (3 MB)
+# 10 fps e qualidade 60: 1.8 MB. Ampliado, 60 e 70 nao se distinguem; 8 fps
+# pesa menos mas o confete e os chapeus travam (comparado em 21/12)
 FPS = int(sys.argv[1]) if len(sys.argv) > 1 else 10
-QUAL = sys.argv[2] if len(sys.argv) > 2 else "70"
+QUAL = sys.argv[2] if len(sys.argv) > 2 else "60"
 T0, DUR, FUNDE = 148.0, 3.0, 0.5      # comeco, laco, fusao no fim
 
-W, H = 640, 432
-BX, BY, BW, BH = 20, 12, 600, 400     # a moldura
+# A faixa DOG & PONY encosta no topo do quadro do video, e o Felipe quis a
+# arte mais baixa (21/12). Acima dela o video nao tem nada: o topo da tenda
+# foi estendido uma vez, parado, pelo Nano Banana 3 sobre o quadro de 2:30
+# (_src/circo-topo-estendido.png: 1642 x 1232, as 152 linhas de cima sao a
+# extensao, o resto e o quadro original, alinhado ao pixel). Cada quadro do
+# GIF usa essa extensao em cima e o video vivo embaixo, fundidos nas linhas
+# 0 a 40 do video, onde so ha lona e o varao, que nao mexem.
+EXT = os.path.join(ROOT, "_src", "circo-topo-estendido.png")
+EXT_H = 152
+
+W, H = 640, 496                       # 496 = 837 na arte de 1080
+BX, BY, BW, BH = 20, 14, 600, 436     # a moldura
 LIST = 8                              # largura da listra da moldura
-IX, IY, IW, IH = BX + LIST, BY + LIST, BW - 2 * LIST, BH - 2 * LIST   # 584 x 384
-CX0 = 139; CW = round(1080 * IW / IH)  # recorte do quadro 1920x1080
+IX, IY, IW, IH = BX + LIST, BY + LIST, BW - 2 * LIST, BH - 2 * LIST   # 584 x 420
+CX0 = 139; CW = 1642                  # recorte: do cavalo a rena
+CH = round(CW * IH / IW)              # 1181 linhas: 100 de extensao + 1081
 S = 4                                  # desenho em 4x, reduzido no fim
 
 RED, RED_DARK, PAPEL, ACID = (230, 0, 30), (190, 0, 30), (250, 245, 235), (230, 240, 50)
@@ -91,11 +103,19 @@ def quadros():
     n = round((DUR + FUNDE) * FPS)
     tmp = tempfile.mkdtemp()
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(T0), "-i", VIDEO,
-                    "-frames:v", str(n), "-vf",
-                    f"fps={FPS},crop={CW}:1080:{CX0}:0,scale={IW}:{IH}:flags=lanczos",
+                    "-frames:v", str(n), "-vf", f"fps={FPS},crop={CW}:1080:{CX0}:0",
                     os.path.join(tmp, "f%03d.png")], check=True)
-    fs = [np.asarray(Image.open(os.path.join(tmp, f"f{i:03d}.png")).convert("RGB")).astype(float)
-          for i in range(1, n + 1)]
+    ext = np.asarray(Image.open(EXT).convert("RGB")).astype(float)
+    alto = CH - 1080                                  # linhas de extensao no recorte
+    topo = ext[EXT_H - alto:EXT_H + 40]               # extensao + 40 linhas para fundir
+    w = np.clip((np.arange(alto + 40) - alto) / 40, 0, 1)[:, None, None]
+    fs = []
+    for i in range(1, n + 1):
+        v = np.asarray(Image.open(os.path.join(tmp, f"f{i:03d}.png")).convert("RGB")).astype(float)
+        c = np.empty((CH, CW, 3)); c[alto:] = v[:CH - alto]
+        c[:alto + 40] = topo * (1 - w) + np.vstack([np.zeros((alto, CW, 3)), v[:40]]) * w
+        im = Image.fromarray(c.round().astype(np.uint8)).resize((IW, IH), Image.LANCZOS)
+        fs.append(np.asarray(im).astype(float))
     L, F = round(DUR * FPS), round(FUNDE * FPS)
     out = []
     for k in range(L):
@@ -108,7 +128,19 @@ def quadros():
     return out
 
 
+def fio():
+    """O fio acima do rodape, na opcao B: uma listra de bengala doce mais fina
+    que a moldura (5 px contra 8), mesmo vermelho, mesmo papel, mesma diagonal."""
+    w, h, p = 1120, 10, 12                # em 2x: aparece com 560 x 5
+    im = Image.new("RGB", (w, h), PAPEL)
+    d = ImageDraw.Draw(im)
+    for k in range(-h, w + h, 2 * p):
+        d.polygon([(k, 0), (k + p, 0), (k + p + h, h), (k + h, h)], fill=RED)
+    im.save(os.path.join(IMG, "fio-bengala.png"), optimize=True)
+
+
 def main():
+    fio()
     b, pl = base(), play()
     tmp = tempfile.mkdtemp()
     nomes = []
@@ -116,7 +148,8 @@ def main():
         f = b.copy()
         f.paste(Image.fromarray(q), (IX, IY))
         f = f.convert("RGBA")
-        f.alpha_composite(pl, (W // 2 - 30, IY + round(IH * 0.84) - 30))
+        # o play em cima da borda de baixo, metade na foto, metade fora
+        f.alpha_composite(pl, (W // 2 - 30, BY + BH - LIST // 2 - 30))
         p = os.path.join(tmp, f"q{i:03d}.png")
         f.convert("RGB").save(p)
         nomes.append(p)
