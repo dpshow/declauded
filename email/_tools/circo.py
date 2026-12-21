@@ -30,7 +30,8 @@ OUT = os.path.join(IMG, "02b-circo.gif")
 # pesa menos mas o confete e os chapeus travam (comparado em 21/12)
 FPS = int(sys.argv[1]) if len(sys.argv) > 1 else 10
 QUAL = sys.argv[2] if len(sys.argv) > 2 else "60"
-T0, DUR, FUNDE = 148.0, 3.0, 0.5      # comeco, laco, fusao no fim
+T0, FUNDE = 148.0, 0.5                 # comeco, fusao no fim
+DUR = float(os.environ.get("CIRCO_DUR", "2.0"))   # o laco: 2 s, 1.2 MB (Felipe, 21/12)
 
 # A faixa DOG & PONY encosta no topo do quadro do video, e o Felipe quis a
 # arte mais baixa (21/12). Acima dela o video nao tem nada: o topo da tenda
