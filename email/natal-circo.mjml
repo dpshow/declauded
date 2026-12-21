@@ -1,0 +1,53 @@
+<mjml>
+  <mj-head>
+    <mj-title>What the Claude?! A holiday song from the troupe</mj-title>
+    <mj-preview>We DeClauded Christmas. Press play, sing along, and happy holidays from Dog &amp; Pony.</mj-preview>
+    <mj-breakpoint width="20px" />
+    <mj-attributes>
+      <mj-all font-family="Onest, Arial, sans-serif" />
+      <mj-section padding="0" background-color="transparent" />
+      <mj-column padding="0" />
+      <mj-text padding="0" />
+    </mj-attributes>
+    <mj-style>
+      body { background-color:#3e020a; }
+      img { -ms-interpolation-mode:bicubic; }
+      .rodape a { color:#a07c80; }
+      @media only screen and (min-width:481px) {
+        .sj-sep { display:inline !important; }
+        .sj-br { display:none !important; }
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="#3e020a" width="640px">
+    <mj-raw>
+      <div style="display:none;font-size:1px;color:#3e020a;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;">&nbsp;</div>
+    </mj-raw>
+    <mj-wrapper background-url="{{BASE}}/bg3e020a.png" background-repeat="repeat" background-color="#3e020a" padding="0">
+      <mj-section padding="0"><mj-column><mj-raw>
+      <table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" width="640" style="width:100%;max-width:640px;border-collapse:collapse;margin:0 auto;">
+        <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://archive.dpshow.com/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/00-logo.jpg" width="640" height="80" alt="Dog &amp; Pony" style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
+        <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.github.io/declauded/film/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/01-topo.jpg" width="640" height="112" alt="From our circus to yours." style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
+        <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.github.io/declauded/film/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/02b-circo.gif" width="640" height="432" alt="Santa, the ringmaster and the Dog &amp; Pony troupe under the big top. Press play to watch the film." style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
+        <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.github.io/declauded/film/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/03-holidays.jpg" width="640" height="112" alt="Happy holidays!" style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
+        <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.github.io/declauded/film/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/04-ouvir.png" width="640" height="128" alt="Ho! Ho! Hit play! Watch our holiday film, What the Claude?!" style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
+        <tr><td bgcolor="#4a0410" background="{{BASE}}/bg4a0410.png" style="padding:0;margin:0;font-size:0;line-height:0;mso-line-height-rule:exactly;background-color:#4a0410;background-image:url('{{BASE}}/bg4a0410.png');background-repeat:repeat;"><a href="https://dpshow.github.io/declauded/film/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/05-pe.jpg" width="640" height="32" alt="" style="display:block;width:100%;height:auto;border:0;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;color:#faf5eb;font-family:Arial,sans-serif;font-size:16px;line-height:20px;" /></a></td></tr>
+      </table>
+      </mj-raw></mj-column></mj-section>
+    </mj-wrapper>
+    <mj-wrapper background-url="{{BASE}}/bg3e020a.png" background-repeat="repeat" background-color="#3e020a" padding="8px 20px 0 20px" css-class="rodape">
+      <mj-section padding="0">
+      <mj-column>
+        <mj-raw><table role="presentation" align="center" border="0" cellpadding="0" cellspacing="0" style="margin:0 auto;border-collapse:collapse;"><tr><td style="padding:0 6px;font-size:0;line-height:0;"><a href="https://www.linkedin.com/company/dog-pony-show/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/rede-linkedin.png" width="40" height="40" alt="LinkedIn" style="display:block;width:40px;height:40px;border:0;color:#a07c80;font-family:Arial,sans-serif;font-size:11px;" /></a></td><td style="padding:0 6px;font-size:0;line-height:0;"><a href="https://www.instagram.com/heyitsdpshow/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/rede-instagram.png" width="40" height="40" alt="Instagram" style="display:block;width:40px;height:40px;border:0;color:#a07c80;font-family:Arial,sans-serif;font-size:11px;" /></a></td><td style="padding:0 6px;font-size:0;line-height:0;"><a href="https://x.com/dpshowsj" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/rede-x.png" width="40" height="40" alt="X" style="display:block;width:40px;height:40px;border:0;color:#a07c80;font-family:Arial,sans-serif;font-size:11px;" /></a></td><td style="padding:0 6px;font-size:0;line-height:0;"><a href="https://www.facebook.com/dpshowsj1" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/rede-facebook.png" width="40" height="40" alt="Facebook" style="display:block;width:40px;height:40px;border:0;color:#a07c80;font-family:Arial,sans-serif;font-size:11px;" /></a></td><td style="padding:0 6px;font-size:0;line-height:0;"><a href="mailto:hello@dpshow.com" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/rede-mail.png" width="40" height="40" alt="Email" style="display:block;width:40px;height:40px;border:0;color:#a07c80;font-family:Arial,sans-serif;font-size:11px;" /></a></td><td style="padding:0 6px;font-size:0;line-height:0;"><a href="https://archive.dpshow.com/" target="_blank" style="text-decoration:none;"><img src="{{BASE}}/rede-site.png" width="40" height="40" alt="Website" style="display:block;width:40px;height:40px;border:0;color:#a07c80;font-family:Arial,sans-serif;font-size:11px;" /></a></td></tr></table></mj-raw>
+        <mj-image src="{{BASE}}/fio.png" width="560px" height="1px" alt="" padding="28px 0 22px 0" />
+        <mj-text align="center" color="#a07c80" font-size="13px" line-height="20px" padding="0 0 10px 0">Our mailing address is:<br />Dog &amp; Pony Show, Inc. &middot; PO Box 8261<span class="sj-sep" style="display:none;"> &middot; </span><br class="sj-br" />San Jose, CA 95155 &middot; USA</mj-text>
+        <mj-text align="center" color="#a07c80" font-size="13px" line-height="20px" padding="0 0 10px 0">Want to change how you receive these emails?<br /><a href="*|UPDATE_PROFILE|*" style="color:#a07c80;text-decoration:underline;">Update your preferences</a> &nbsp;·&nbsp; <a href="*|UNSUB|*" style="color:#a07c80;text-decoration:underline;">Unsubscribe from this list</a></mj-text>
+        <mj-text align="center" color="#a07c80" font-size="13px" line-height="20px" padding="0"><a href="https://dpshow.us7.list-manage.com/vcard?u=ac60e7b971c01a0e0e4b8af52&amp;id=493be9ad81" style="color:#a07c80;text-decoration:underline;">Add us to your address book</a><br /><a href="*|ARCHIVE|*" style="color:#a07c80;text-decoration:underline;">View in browser</a></mj-text>
+      </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <mj-wrapper background-url="{{BASE}}/bg3e020a.png" background-repeat="repeat" background-color="#3e020a" padding="0">
+      <mj-section padding="0"><mj-column><mj-spacer height="36px" /></mj-column></mj-section>
+    </mj-wrapper>
+  </mj-body>
+</mjml>

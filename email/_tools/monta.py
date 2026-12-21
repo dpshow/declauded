@@ -1,7 +1,10 @@
 """Monta o e-mail de Natal: natal.mjml -> natal.html (preview) e
 mailchimp.html (para colar no template "Code your own" do Mailchimp).
 
-Uso: python3 email/_tools/monta.py [--mailchimp]
+Uso: python3 email/_tools/monta.py [--circo] [--mailchimp]
+
+--circo monta a OPCAO B (21/12): no lugar da trupe da arte, a cena do circo
+do filme (02b-circo.gif, de circo.py), em email/circo.html. Fora isso, igual.
 
 Mesmo molde do e-mail de Thanksgiving (dp-thanksgiving/build2-mjml.py):
 - a arte e uma coluna de 640 que encolhe inteira, nunca empilha;
@@ -65,6 +68,14 @@ FATIAS = [
     ("04-ouvir.png", 216, SONG, "Ho! Ho! Hit play! Watch our holiday film, What the Claude?!"),
     ("05-pe.jpg", 54, SONG, ""),
 ]
+
+
+# opcao B: a cena do circo do filme no lugar da trupe da arte
+CIRCO = "--circo" in sys.argv
+if CIRCO:
+    FATIAS[2] = ("02b-circo.gif", 729, SONG,
+                 "Santa, the ringmaster and the Dog & Pony troupe under the big top. Press play to watch the film.")
+SUF = "-circo" if CIRCO else ""
 
 
 def ladrilho(cor, nome):
@@ -172,9 +183,9 @@ def main():
   </mj-body>
 </mjml>
 '''
-    fonte = os.path.join(ROOT, "natal.mjml")
+    fonte = os.path.join(ROOT, "natal%s.mjml" % SUF)
     open(fonte, "w").write(mjml)
-    saida = os.path.join(ROOT, "natal.html")
+    saida = os.path.join(ROOT, "natal%s.html" % SUF)
     r = subprocess.run([MJML_BIN, fonte, "-o", saida], capture_output=True, text=True)
     if r.returncode or not os.path.exists(saida):
         print(r.stdout, r.stderr); sys.exit("mjml falhou")
@@ -197,16 +208,16 @@ def main():
         return "img/%s?v=%s" % (n, v)
     prev = re.sub(r"\{\{BASE\}\}/([A-Za-z0-9_.-]+)", carimbo, t)
     assert "{{BASE}}" not in prev
-    open(os.path.join(ROOT, "index.html"), "w").write(prev)
+    open(os.path.join(ROOT, "circo.html" if CIRCO else "index.html"), "w").write(prev)
     usadas = sorted(set(re.findall(r"\{\{BASE\}\}/([A-Za-z0-9_.-]+)", t)))
     kb = sum(os.path.getsize(os.path.join(IMG, n)) for n in usadas) / 1024
     print("index.html %.1f KB  ·  %d imagens (%.0f KB)" % (len(prev) / 1024, len(usadas), kb))
     for n in sorted(os.listdir(IMG)):
-        if n not in usadas:
+        if n not in usadas and n not in ("02-trupe.gif", "02b-circo.gif"):
             print("sobrando em img/:", n)
 
     if "--mailchimp" in sys.argv:
-        mp = os.path.join(ROOT, "mailchimp", "content-studio.json")
+        mp = os.path.join(ROOT, "mailchimp", "content-studio%s.json" % SUF)
         if not os.path.exists(mp):
             os.makedirs(os.path.dirname(mp), exist_ok=True)
             json.dump({n: "" for n in usadas}, open(mp, "w"), indent=2)
@@ -221,7 +232,7 @@ def main():
                         lambda m: m.group(1) + pre + m.group(2), mc, count=1)
         assert n == 1
         assert "*|UNSUB|*" in mc and "PO Box 8261" in mc
-        open(os.path.join(ROOT, "mailchimp", "mailchimp.html"), "w").write(mc)
+        open(os.path.join(ROOT, "mailchimp", "mailchimp%s.html" % SUF), "w").write(mc)
         print("mailchimp.html %.1f KB (corte do Gmail: 102 KB)" % (len(mc) / 1024))
 
 

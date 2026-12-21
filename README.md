@@ -69,3 +69,7 @@ Live at https://dpshow.github.io/declauded/film/ — the music video (WTC_Main.m
   `ffmpeg -i WTC_Main.mp4 -c:v libx264 -preset slow -b:v 2900k -pass 1 -an -f null /dev/null`
   then `ffmpeg -i WTC_Main.mp4 -c:v libx264 -preset slow -b:v 2900k -maxrate 6000k -bufsize 12000k -pass 2 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 160k -movflags +faststart -map_metadata -1 film/what-the-claude.mp4`
 - `poster.webp` and `share.jpg` are the frame at 2:30 (Santa and the ringmaster under the big top).
+
+## Email, option B (`email/circo.html`)
+
+Same email, with the film's big-top scene (Santa and the ringmaster raising their hats, 2:28–2:31) in place of the troupe art: `python3 email/_tools/circo.py` makes `img/02b-circo.gif` (640×432, 3 s loop at 10 fps, 2.4 MB, candy-cane frame, play chip baked in), then `python3 email/_tools/monta.py --circo` (add `--mailchimp` for `mailchimp/mailchimp-circo.html`). Preview: https://dpshow.github.io/declauded/email/circo.html
